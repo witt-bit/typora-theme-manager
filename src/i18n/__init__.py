@@ -17,6 +17,8 @@ import json
 import locale
 import os
 
+from src.json5 import load as json5_load
+
 # 模块级消息字典
 _messages: dict[str, str] = {}
 _current_locale: str = "en"
@@ -142,6 +144,6 @@ def _load(loc: str) -> dict[str, str]:
     path = os.path.join(_HERE, f"{loc}.json")
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
+            return json5_load(f)
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
         return {}

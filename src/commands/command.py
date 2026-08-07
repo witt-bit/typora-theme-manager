@@ -5,6 +5,7 @@ import json
 # Add project root to Python path
 _root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, _root_dir)
+from src.json5 import load as json5_load
 from src.typora_theme import TyporaTheme
 from src.upgrade_policy import get_upgrade_policy
 from src.i18n import t
@@ -67,16 +68,16 @@ class Command:
 
         themes = []
         for filename in sorted(os.listdir(THEMES_DIR)):
-            if not filename.endswith(".json"):
+            if not (filename.endswith(".json") or filename.endswith(".json5")):
                 continue
 
             filepath = os.path.join(THEMES_DIR, filename)
             try:
                 with open(filepath, "r", encoding="utf-8") as f:
-                    json_obj = json.load(f)
+                    json_obj = json5_load(f)
                 theme = TyporaTheme.deserialize(json_obj)
                 themes.append(theme)
-            except json.JSONDecodeError as e:
+            except (json.JSONDecodeError, ValueError) as e:
                 print(t("warn.json_skip", file=filename, error=e), file=sys.stderr)
             except Exception as e:
                 print(t("warn.skip", file=filename, error=e), file=sys.stderr)
