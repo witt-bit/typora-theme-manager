@@ -1,0 +1,146 @@
+# typora-theme-manager
+
+> [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md)
+
+A CLI theme manager for [Typora](https://typora.io) — install, uninstall, list, and validate Typora themes from the command line. Inspired by Homebrew's formula model.
+
+## What is it
+
+typora-theme-manager helps you manage Typora themes from the command line. Each theme lives in its own JSON (or JSON5) file under `themes/`, making it easy to add, review, and version-track theme definitions — like Homebrew Formulae.
+
+## Features
+
+- **Install / uninstall** themes by variant ID
+- **List** all available themes with install status and upgrade info
+- **Validate** theme definition files against schema
+- **i18n**: English, Simplified Chinese, Traditional Chinese — auto-detected or set via `TTM_LANG`
+- **Zero third-party dependencies** — Python standard library only
+- **JSON5 support** — write `//` comments and trailing commas in theme files
+
+## Requirements
+
+- Python 3.9+
+- [Typora](https://typora.io) installed
+
+## Installation
+
+```bash
+git clone https://github.com/witt-bit/typora-theme-manager.git
+cd typora-theme-manager
+```
+
+No `pip install`, no virtual environment required.
+
+## Usage
+
+```bash
+# List all themes
+python3 typora-theme-manager.py list
+
+# Install a theme by variant ID
+python3 typora-theme-manager.py install phycats
+
+# Uninstall
+python3 typora-theme-manager.py uninstall phycats
+
+# Validate all theme files
+python3 typora-theme-manager.py validate
+
+# Validate a specific file
+python3 typora-theme-manager.py validate themes/my-theme.json
+
+# Switch language
+TTM_LANG=en python3 typora-theme-manager.py list
+TTM_LANG=zh_CN python3 typora-theme-manager.py list
+```
+
+## Theme file format
+
+Theme files live in `themes/` and use JSON (or JSON5, which allows comments and trailing commas). Each file describes one theme package that may contain multiple variants.
+
+```json5
+{
+    // Package metadata
+    "name": "typora-theme-phycat",
+    "description": {
+        "default": "A clean, elegant Typora theme family",
+        "zh_CN": "一套简洁优雅的 Typora 主题",
+        "zh_TW": "一套簡潔優雅的 Typora 主題"
+    },
+    "author": "sumruler",
+    "version": "v2.6.5",
+    "license": "MIT",
+    "license-url": "https://raw.githubusercontent.com/sumruler/typora-theme-phycat/refs/heads/main/LICENSE",
+    "home-page": "https://sumruler.github.io/typora-theme-phycat",
+    "repository": {
+        "url": "https://github.com/sumruler/typora-theme-phycat",
+        "type": "github"
+    },
+
+    // Theme variants — each has a globally unique `id`
+    "themes": [
+        {
+            "id": "phycats",               // used in install/uninstall commands
+            "name": {
+                "default": "Phycat",
+                "zh_CN": "Phycat",
+                "zh_TW": "Phycat"
+            },
+            "css": "phycats.css"          // relative path to the CSS file
+        }
+    ],
+
+    "fonts": [],
+    "upgrade": {
+        "check": "https://api.github.com/repos/sumruler/typora-theme-phycat/releases/latest",
+        "policy": "github-release"
+    }
+}
+```
+
+### Key rules
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| `name` | Yes | Package identifier string |
+| `description` | Yes | Plain string or i18n object `{"default": "...", "zh_CN": "..."}` |
+| `themes[].id` | Yes | Globally unique install identifier |
+| `themes[].name` | Yes | Plain string or i18n object |
+| `themes[].css` | Yes | Path to CSS file in the theme repository |
+| `upgrade.policy` | Yes | `github-release`, `gitlab-release`, or `gitee-release` |
+
+## Contributing a theme
+
+1. Create a `.json` (or `.json5`) file in `themes/` following the format above
+2. Run `python3 typora-theme-manager.py validate` to check the file
+3. Submit a PR
+
+## Project structure
+
+```
+typora-theme-manager/
+├── typora-theme-manager.py      # Entry point
+├── themes.schema.json           # JSON Schema for validation
+├── themes/                      # Theme definition files
+│   └── *.json / *.json5
+└── src/
+    ├── json5.py                 # Minimal JSON5 decoder
+    ├── typora_theme.py          # Data model
+    ├── upgrade_policy.py        # Upgrade check policies
+    ├── schema_validator.py      # Schema validator
+    ├── i18n/                    # Translations
+    │   ├── en.json
+    │   ├── zh_CN.json
+    │   └── zh_TW.json
+    └── commands/                # CLI commands
+        ├── command.py
+        ├── install.py
+        ├── uninstall.py
+        ├── list.py
+        ├── validate.py
+        └── help.py
+```
+
+## License
+
+MIT
