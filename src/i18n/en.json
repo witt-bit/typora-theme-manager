@@ -1,0 +1,73 @@
+{
+    "app.version": "typora-theme-manager version {version}",
+
+    "error.lock": "Error: Another instance of typora-theme-manager is running or lock file is stale",
+    "error.typora_not_installed": "Error: Typora is not installed. Please install Typora first.",
+    "error.typora_install_mac": "You can install Typora using: brew install --cask typora",
+    "error.typora_install_linux": "You can install Typora from: https://typora.io/linux/",
+    "error.unsupported_os": "Error: Unsupported operating system: {os}",
+    "error.themes_dir_missing": "Error: themes directory not found at {path}",
+    "error.theme_not_found": "Error: Theme '{name}' not found",
+    "error.available_themes": "Available themes: {names}",
+    "error.theme_dir_missing": "Error: Theme directory '{dir}' not found",
+    "error.schema_load_failed": "Error: Failed to load schema from {path}: {error}",
+    "error.no_matching_command": "Error: no matching command",
+
+    "warn.json_skip": "Warning: Skipping invalid JSON file {file}: {error}",
+    "warn.skip": "Warning: Skipping {file}: {error}",
+
+    "parser.subparsers_help": "Available commands",
+    "parser.epilog": "Examples:\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
+
+    "cmd.list.help": "List all themes with installation status",
+    "cmd.list.no_themes": "No themes available.",
+    "cmd.list.col.num": "#",
+    "cmd.list.col.type": "Type",
+    "cmd.list.col.id": "ID",
+    "cmd.list.col.name": "Name",
+    "cmd.list.col.ver": "Ver",
+    "cmd.list.col.installed": "Installed",
+    "cmd.list.col.upgrade": "Upgrade",
+    "cmd.list.yes": "Yes",
+    "cmd.list.no": "No",
+    "cmd.list.type_theme": "Theme",
+    "cmd.list.type_package": "Package",
+    "cmd.list.upgrade_none": "N",
+
+    "cmd.install.help": "Install a theme by ID",
+    "cmd.install.arg_theme": "Theme ID to install",
+    "cmd.install.installing": "Installing theme: {name}",
+    "cmd.install.linked": "  Linked: {src} -> {dst}",
+    "cmd.install.success": "Theme '{name}' installed successfully!",
+
+    "cmd.uninstall.help": "Uninstall a theme by ID",
+    "cmd.uninstall.arg_theme": "Theme ID to uninstall",
+    "cmd.uninstall.uninstalling": "Uninstalling theme: {name}",
+    "cmd.uninstall.removed": "  Removed: {path}",
+    "cmd.uninstall.success": "Theme '{name}' uninstalled successfully!",
+
+    "cmd.validate.help": "Validate theme JSON file(s)",
+    "cmd.validate.arg_file": "Path to a theme JSON file (omit to validate all files in themes/)",
+    "cmd.validate.no_files": "No JSON files found in themes/ directory.",
+    "cmd.help.help": "Show this help message",
+
+    "validate.invalid_json": "invalid JSON",
+    "validate.file_not_found": "file not found",
+    "validate.errors_summary": "{count} error(s)",
+    "validate.valid": "valid",
+    "validate.summary": "{passed} passed, {failed} failed out of {total} files",
+
+    "validate.expected_type": "{path}: expected {expected}, got {got}",
+    "validate.unknown_property": "{path}: unknown property '{key}'",
+    "validate.not_in_enum": "{path}: value {value} not in [{allowed}]",
+    "validate.missing_required": "{path}.{field}: missing required field",
+    "validate.array_min_items": "{path}: expected at least {min} items, got {got}",
+
+    "type.object": "object",
+    "type.array": "array",
+    "type.boolean": "boolean",
+    "type.integer": "integer",
+    "type.number": "number",
+    "type.string": "string",
+    "type.null": "null"
+}

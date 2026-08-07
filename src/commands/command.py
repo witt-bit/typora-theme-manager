@@ -1,0 +1,170 @@
+import os
+import sys
+import json
+
+# Add project root to Python path
+_root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, _root_dir)
+from src.typora_theme import TyporaTheme
+from src.upgrade_policy import get_upgrade_policy
+from src.i18n import t
+
+
+# Constants
+THEMES_DIR = os.path.join(_root_dir, "themes")
+TYPORA_THEMES_INSTALL_DIR = os.environ.get("TYPORA_THEMES_INSTALL_DIR", "/opt/homebrew/share/typora-themes")
+
+
+def get_typora_themes_dir():
+    """Get Typora themes directory based on OS."""
+    import platform
+    os_type = platform.system()
+    if os_type == "Darwin":
+        return os.path.expanduser("~/Library/Application Support/abnerworks.Typora/themes")
+    elif os_type == "Linux":
+        return os.path.expanduser("~/.config/Typora/themes")
+    else:
+        raise OSError(t("error.unsupported_os", os=os_type))
+
+
+TYPORA_THEMES_DIR = os.environ.get("TYPORA_THEMES_DIR", get_typora_themes_dir())
+
+
+class Command:
+    """Base class for all typora-theme-manager commands."""
+
+    def __init__(self, parser):
+        self.parser = parser
+        self.args = None
+
+    def register(self, subparsers):
+        pass
+
+    def execute(self):
+        self.execute_internal(self._get_args())
+
+    def _get_args(self):
+        if not self.args:
+            self.args = self.parser.parse_args()
+        return self.args
+
+    def get_command_name(self):
+        return self._get_args().command
+
+    def execute_internal(self, args):
+        pass
+
+    def match_command(self) -> bool:
+        return False
+
+    # ---- Theme loading ----
+
+    def load_themes(self) -> list[TyporaTheme]:
+        """Load all themes from the themes/ directory."""
+        if not os.path.isdir(THEMES_DIR):
+            print(t("error.themes_dir_missing", path=THEMES_DIR))
+            sys.exit(1)
+
+        themes = []
+        for filename in sorted(os.listdir(THEMES_DIR)):
+            if not filename.endswith(".json"):
+                continue
+
+            filepath = os.path.join(THEMES_DIR, filename)
+            try:
+                with open(filepath, "r", encoding="utf-8") as f:
+                    json_obj = json.load(f)
+                theme = TyporaTheme.deserialize(json_obj)
+                themes.append(theme)
+            except json.JSONDecodeError as e:
+                print(t("warn.json_skip", file=filename, error=e), file=sys.stderr)
+            except Exception as e:
+                print(t("warn.skip", file=filename, error=e), file=sys.stderr)
+
+        return themes
+
+    # ---- Theme queries ----
+
+    def is_theme_installed(self, theme_id):
+        """Check if a theme variant is installed."""
+        theme_dir = os.path.join(TYPORA_THEMES_INSTALL_DIR, theme_id)
+        if not os.path.exists(theme_dir):
+            return False
+
+        for root, _, files in os.walk(theme_dir):
+            for file in files:
+                if file.endswith(".css"):
+                    css_file = os.path.join(root, file)
+                    target = os.path.join(TYPORA_THEMES_DIR, file)
+                    if os.path.islink(target) and os.readlink(target) == css_file:
+                        return True
+        return False
+
+    def get_theme_info(self, theme_id):
+        """Look up a theme variant by ID."""
+        themes = self.load_themes()
+        for pkg in themes:
+            for asset in pkg.themes:
+                if asset.id == theme_id:
+                    return pkg, asset
+        return None, None
+
+    def get_all_theme_assets(self):
+        """Return flat list of all (package, asset) tuples."""
+        pairs = []
+        for pkg in self.load_themes():
+            for asset in pkg.themes:
+                pairs.append((pkg, asset))
+        return pairs
+
+    # ---- Upgrade checking ----
+
+    def check_upgrade(self, theme):
+        """Check if a newer version is available."""
+        if not theme.upgrade_check or not theme.upgrade_policy:
+            return None
+
+        policy = get_upgrade_policy(theme.upgrade_policy)
+        if policy is None:
+            return None
+
+        return policy.check(theme.upgrade_check, theme.version)
+
+
+class CommandFactory:
+    """Factory that creates command objects and wires up argparse subparsers."""
+
+    from .install import InstallCommand
+    from .uninstall import UninstallCommand
+    from .list import ListCommand
+    from .help import HelpCommand
+    from .validate import ValidateCommand
+
+    cmd_classes = [
+        InstallCommand,
+        UninstallCommand,
+        ListCommand,
+        ValidateCommand,
+        HelpCommand,
+    ]
+
+    commands: list[Command] = []
+
+    @staticmethod
+    def register(parser):
+        subparsers = parser.add_subparsers(
+            dest="command", help=t("parser.subparsers_help"))
+
+        CommandFactory.commands = []
+        for cmd_class in CommandFactory.cmd_classes:
+            command = cmd_class(parser)
+            CommandFactory.commands.append(command)
+            command.register(subparsers)
+
+    @staticmethod
+    def get_command(parser) -> Command:
+        for command in CommandFactory.commands:
+            if command.match_command():
+                return command
+        print(t("error.no_matching_command"))
+        sys.exit(1)

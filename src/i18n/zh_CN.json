@@ -1,0 +1,73 @@
+{
+    "app.version": "typora-theme-manager 版本 {version}",
+
+    "error.lock": "错误：已有另一个 typora-theme-manager 实例在运行，或锁文件已过期",
+    "error.typora_not_installed": "错误：Typora 未安装。请先安装 Typora。",
+    "error.typora_install_mac": "你可以通过 Homebrew 安装 Typora：brew install --cask typora",
+    "error.typora_install_linux": "你可以从以下地址安装 Typora：https://typora.io/linux/",
+    "error.unsupported_os": "错误：不支持的操作系统：{os}",
+    "error.themes_dir_missing": "错误：themes 目录不存在：{path}",
+    "error.theme_not_found": "错误：未找到主题 '{name}'",
+    "error.available_themes": "可用主题：{names}",
+    "error.theme_dir_missing": "错误：主题目录不存在：'{dir}'",
+    "error.schema_load_failed": "错误：加载 Schema 失败 {path}：{error}",
+    "error.no_matching_command": "错误：没有匹配的命令",
+
+    "warn.json_skip": "警告：跳过无效的 JSON 文件 {file}：{error}",
+    "warn.skip": "警告：跳过 {file}：{error}",
+
+    "parser.subparsers_help": "可用命令",
+    "parser.epilog": "示例：\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
+
+    "cmd.list.help": "列出所有主题及安装状态",
+    "cmd.list.no_themes": "没有可用主题。",
+    "cmd.list.col.num": "#",
+    "cmd.list.col.type": "类型",
+    "cmd.list.col.id": "ID",
+    "cmd.list.col.name": "名称",
+    "cmd.list.col.ver": "版本",
+    "cmd.list.col.installed": "已安装",
+    "cmd.list.col.upgrade": "可升级",
+    "cmd.list.yes": "是",
+    "cmd.list.no": "否",
+    "cmd.list.type_theme": "主题",
+    "cmd.list.type_package": "包",
+    "cmd.list.upgrade_none": "无",
+
+    "cmd.install.help": "安装指定 ID 的主题",
+    "cmd.install.arg_theme": "要安装的主题 ID",
+    "cmd.install.installing": "正在安装主题：{name}",
+    "cmd.install.linked": "  已链接：{src} -> {dst}",
+    "cmd.install.success": "主题 '{name}' 安装成功！",
+
+    "cmd.uninstall.help": "卸载指定 ID 的主题",
+    "cmd.uninstall.arg_theme": "要卸载的主题 ID",
+    "cmd.uninstall.uninstalling": "正在卸载主题：{name}",
+    "cmd.uninstall.removed": "  已移除：{path}",
+    "cmd.uninstall.success": "主题 '{name}' 卸载成功！",
+
+    "cmd.validate.help": "校验主题 JSON 文件",
+    "cmd.validate.arg_file": "JSON 文件路径（省略则校验 themes/ 下所有文件）",
+    "cmd.validate.no_files": "themes/ 目录下没有找到 JSON 文件。",
+    "cmd.help.help": "显示帮助信息",
+
+    "validate.invalid_json": "无效 JSON",
+    "validate.file_not_found": "文件未找到",
+    "validate.errors_summary": "{count} 个错误",
+    "validate.valid": "合法",
+    "validate.summary": "共 {total} 个文件，{passed} 个通过，{failed} 个失败",
+
+    "validate.expected_type": "{path}：期望 {expected}，实际为 {got}",
+    "validate.unknown_property": "{path}：未知属性 '{key}'",
+    "validate.not_in_enum": "{path}：值 {value} 不在 [{allowed}] 中",
+    "validate.missing_required": "{path}.{field}：缺少必填字段",
+    "validate.array_min_items": "{path}：至少需要 {min} 个元素，实际为 {got}",
+
+    "type.object": "对象",
+    "type.array": "数组",
+    "type.boolean": "布尔",
+    "type.integer": "整数",
+    "type.number": "数字",
+    "type.string": "字符串",
+    "type.null": "空"
+}
