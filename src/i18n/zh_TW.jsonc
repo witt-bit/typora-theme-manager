@@ -61,6 +61,14 @@
     // ---- Help command ----
     "cmd.help.help": "顯示說明資訊",
 
+    // ---- Argparse built-in strings ----
+    "usage: ": "用法：",
+    "positional arguments": "位置參數",
+    "optional arguments": "可選參數",
+    "show this help message and exit": "顯示此說明資訊並退出",
+    "the following arguments are required: %s": "以下參數是必填的：%s",
+    "unrecognized arguments: %s": "無法識別的參數：%s",
+
     // ---- Validate messages ----
     "validate.invalid_json": "無效 JSON",
     "validate.file_not_found": "檔案找不到",

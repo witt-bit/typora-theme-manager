@@ -87,6 +87,9 @@ def main():
     # ---- i18n: detect locale first ----
     init_locale()
 
+    # Patch argparse's gettext _() so built-in strings are translated
+    argparse._ = lambda msg: t(str(msg))
+
     # Acquire lock
     acquire_lock()
 

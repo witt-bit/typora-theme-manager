@@ -1,5 +1,24 @@
+import unicodedata
+
 from .command import Command
 from src.i18n import t
+
+
+def _display_width(s: str) -> int:
+    """Return the display width of a string in a monospace terminal.
+
+    ASCII characters count as 1 column; CJK fullwidth characters count as 2.
+    """
+    w = 0
+    for ch in s:
+        ea = unicodedata.east_asian_width(ch)
+        w += 2 if ea in ("W", "F") else 1
+    return w
+
+
+def _wjust(s: str, width: int) -> str:
+    """Like str.ljust(), but pads based on display width."""
+    return s + " " * max(0, width - _display_width(s))
 
 
 class ListCommand(Command):
@@ -29,7 +48,7 @@ class ListCommand(Command):
             ("upgrade",  10),
         ]
 
-        header = " ".join(t("cmd.list.col." + k).ljust(w) for k, w in cols)
+        header = " ".join(_wjust(t("cmd.list.col." + k), w) for k, w in cols)
         separator = " ".join("-" * w for _, w in cols)
 
         print(header)
@@ -50,5 +69,5 @@ class ListCommand(Command):
 
             vals = [str(i), theme_type, asset.id, asset.name, pkg.version,
                     installed_str, upgrade_str]
-            row = " ".join(v.ljust(w) for v, (_, w) in zip(vals, cols))
+            row = " ".join(_wjust(v, w) for v, (_, w) in zip(vals, cols))
             print(row)
