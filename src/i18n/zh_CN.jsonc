@@ -64,6 +64,19 @@
     "cmd.validate.arg_file": "JSON 文件路径（省略则校验 themes/ 下所有文件）",
     "cmd.validate.no_files": "themes/ 目录下没有找到 JSON 文件。",
 
+    // ---- Search command ----
+    "cmd.search.help": "根据关键字搜索主题",
+    "cmd.search.arg_keyword": "要搜索的关键字",
+    "cmd.search.arg_output": "将结果写入文件",
+    "cmd.search.no_results": "未找到匹配 '{keyword}' 的主题。",
+    "cmd.search.results": "找到 {count} 个匹配 '{keyword}' 的结果：",
+    "cmd.search.write_error": "写入 {path} 失败：{error}",
+    "cmd.search.col.author": "作者",
+    "cmd.search.col.license": "许可",
+    "cmd.search.col.home": "主页",
+    "cmd.search.col.desc": "描述",
+    "cmd.search.col.theme": "主题",
+
     // ---- Upgrade command ----
     "cmd.upgrade.help": "检查并升级已安装的主题",
     "cmd.upgrade.arg_no_confirm": "跳过确认提示，自动完成升级",

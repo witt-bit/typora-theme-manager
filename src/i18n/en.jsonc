@@ -64,6 +64,19 @@
     "cmd.validate.arg_file": "Path to a theme JSON file (omit to validate all files in themes/)",
     "cmd.validate.no_files": "No JSON files found in themes/ directory.",
 
+    // ---- Search command ----
+    "cmd.search.help": "Search themes by keyword",
+    "cmd.search.arg_keyword": "Keyword to search for",
+    "cmd.search.arg_output": "Write results to file",
+    "cmd.search.no_results": "No themes found matching '{keyword}'.",
+    "cmd.search.results": "Found {count} result(s) for '{keyword}':",
+    "cmd.search.write_error": "Failed to write {path}: {error}",
+    "cmd.search.col.author": "Author",
+    "cmd.search.col.license": "License",
+    "cmd.search.col.home": "Home",
+    "cmd.search.col.desc": "Desc",
+    "cmd.search.col.theme": "Theme",
+
     // ---- Upgrade command ----
     "cmd.upgrade.help": "Check and upgrade installed themes",
     "cmd.upgrade.arg_no_confirm": "Skip confirmation prompt and upgrade automatically",

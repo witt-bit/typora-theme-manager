@@ -6,9 +6,10 @@ from .list import ListCommand
 from .help import HelpCommand
 from .validate import ValidateCommand
 from .upgrade import UpgradeCommand
+from .search import SearchCommand
 
 __all__ = [
     "Command", "CommandFactory",
     "InstallCommand", "UninstallCommand", "ListCommand", "HelpCommand",
-    "ValidateCommand", "UpgradeCommand",
+    "ValidateCommand", "UpgradeCommand", "SearchCommand",
 ]

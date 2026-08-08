@@ -64,6 +64,19 @@
     "cmd.validate.arg_file": "JSON 檔案路徑（省略則驗證 themes/ 下所有檔案）",
     "cmd.validate.no_files": "themes/ 目錄下沒有找到 JSON 檔案。",
 
+    // ---- Search command ----
+    "cmd.search.help": "根據關鍵字搜尋主題",
+    "cmd.search.arg_keyword": "要搜尋的關鍵字",
+    "cmd.search.arg_output": "將結果寫入檔案",
+    "cmd.search.no_results": "未找到符合 '{keyword}' 的主題。",
+    "cmd.search.results": "找到 {count} 個符合 '{keyword}' 的結果：",
+    "cmd.search.write_error": "寫入 {path} 失敗：{error}",
+    "cmd.search.col.author": "作者",
+    "cmd.search.col.license": "授權",
+    "cmd.search.col.home": "首頁",
+    "cmd.search.col.desc": "描述",
+    "cmd.search.col.theme": "主題",
+
     // ---- Upgrade command ----
     "cmd.upgrade.help": "檢查並升級已安裝的主題",
     "cmd.upgrade.arg_no_confirm": "跳過確認提示，自動完成升級",

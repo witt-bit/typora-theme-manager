@@ -146,6 +146,7 @@ class CommandFactory:
     from .help import HelpCommand
     from .validate import ValidateCommand
     from .upgrade import UpgradeCommand
+    from .search import SearchCommand
 
     cmd_classes = [
         InstallCommand,
@@ -153,6 +154,7 @@ class CommandFactory:
         ListCommand,
         ValidateCommand,
         UpgradeCommand,
+        SearchCommand,
         HelpCommand,
     ]
 
