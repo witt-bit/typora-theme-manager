@@ -49,6 +49,12 @@ python3 typora-theme-manager.py validate
 # Validate a specific file
 python3 typora-theme-manager.py validate themes/my-theme.jsonc
 
+# Check and upgrade installed themes
+python3 typora-theme-manager.py upgrade
+
+# Auto-upgrade without confirmation
+python3 typora-theme-manager.py upgrade --no-confirm
+
 # Switch language
 TTM_LANG=en python3 typora-theme-manager.py list
 TTM_LANG=zh_CN python3 typora-theme-manager.py list
@@ -72,9 +78,9 @@ Theme files live in `themes/` and use JSON (or JSONC, which allows comments and 
     "license": "MIT",
     "license-url": "https://raw.githubusercontent.com/sumruler/typora-theme-phycat/refs/heads/main/LICENSE",
     "home-page": "https://sumruler.github.io/typora-theme-phycat",
-    "repository": {
-        "url": "https://github.com/sumruler/typora-theme-phycat",
-        "type": "github"
+    "source": {
+        "url": "https://github.com/sumruler/typora-theme-phycat/archive/refs/tags/${version}.tar.gz",
+        "sha256": "abc123def4567890abc123def4567890abc123def4567890abc123def4567890"
     },
 
     // Theme variants — each has a globally unique `id`
@@ -106,8 +112,10 @@ Theme files live in `themes/` and use JSON (or JSONC, which allows comments and 
 | `description` | Yes | Plain string or i18n object `{"default": "...", "zh_CN": "..."}` |
 | `themes[].id` | Yes | Globally unique install identifier |
 | `themes[].name` | Yes | Plain string or i18n object |
-| `themes[].css` | Yes | Path to CSS file in the theme repository |
-| `upgrade.policy` | Yes | `github-release`, `gitlab-release`, or `gitee-release` |
+| `themes[].css` | Yes | Path to CSS file in the theme source |
+| `source.url` | Yes | Download URL for this version's archive. `${version}` is replaced with the `version` field. |
+| `source.sha256` | Yes | SHA-256 checksum for integrity verification |
+| `upgrade.policy` | Yes | `github-release`, `git`, `http` |
 
 ## Contributing a theme
 
@@ -137,6 +145,7 @@ typora-theme-manager/
         ├── install.py
         ├── uninstall.py
         ├── list.py
+        ├── upgrade.py
         ├── validate.py
         └── help.py
 ```

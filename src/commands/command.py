@@ -122,14 +122,19 @@ class Command:
 
     def check_upgrade(self, theme):
         """Check if a newer version is available."""
-        if not theme.upgrade_check or not theme.upgrade_policy:
+        if not theme.upgrade_policy:
             return None
 
         policy = get_upgrade_policy(theme.upgrade_policy)
         if policy is None:
             return None
 
-        return policy.check(theme.upgrade_check, theme.version)
+        repo_dir = os.path.join(TYPORA_THEMES_INSTALL_DIR, theme.name)
+        branch = theme.upgrade_branch or None
+        download_url = theme.upgrade_download or None
+        return policy.check(theme.upgrade_check, theme.version,
+                            repo_dir=repo_dir, branch=branch,
+                            download_url=download_url)
 
 
 class CommandFactory:
@@ -140,12 +145,14 @@ class CommandFactory:
     from .list import ListCommand
     from .help import HelpCommand
     from .validate import ValidateCommand
+    from .upgrade import UpgradeCommand
 
     cmd_classes = [
         InstallCommand,
         UninstallCommand,
         ListCommand,
         ValidateCommand,
+        UpgradeCommand,
         HelpCommand,
     ]
 

@@ -49,6 +49,12 @@ python3 typora-theme-manager.py validate
 # 校驗指定檔案
 python3 typora-theme-manager.py validate themes/my-theme.jsonc
 
+# 檢查並升級已安裝的主題
+python3 typora-theme-manager.py upgrade
+
+# 自動升級（無需確認）
+python3 typora-theme-manager.py upgrade --no-confirm
+
 # 切換語言
 TTM_LANG=en python3 typora-theme-manager.py list
 TTM_LANG=zh_TW python3 typora-theme-manager.py list
@@ -72,9 +78,9 @@ TTM_LANG=zh_TW python3 typora-theme-manager.py list
     "license": "MIT",
     "license-url": "https://raw.githubusercontent.com/sumruler/typora-theme-phycat/refs/heads/main/LICENSE",
     "home-page": "https://sumruler.github.io/typora-theme-phycat",
-    "repository": {
-        "url": "https://github.com/sumruler/typora-theme-phycat",
-        "type": "github"
+    "source": {
+        "url": "https://github.com/sumruler/typora-theme-phycat/archive/refs/tags/${version}.tar.gz",
+        "sha256": "abc123def4567890abc123def4567890abc123def4567890abc123def4567890"
     },
 
     // 主題變體 — 每個變體擁有全域唯一的 id
@@ -106,8 +112,10 @@ TTM_LANG=zh_TW python3 typora-theme-manager.py list
 | `description` | 是 | 字串或 i18n 物件 `{"default": "...", "zh_TW": "..."}` |
 | `themes[].id` | 是 | 全域唯一的安裝識別碼 |
 | `themes[].name` | 是 | 字串或 i18n 物件 |
-| `themes[].css` | 是 | 主題倉庫中的 CSS 檔案路徑 |
-| `upgrade.policy` | 是 | 取值：`github-release`、`gitlab-release`、`gitee-release` |
+| `themes[].css` | 是 | 主題來源中的 CSS 檔案路徑 |
+| `source.url` | 是 | 目前版本的下載位址。`${version}` 會被替換為 `version` 欄位的值。 |
+| `source.sha256` | 是 | SHA-256 校驗碼，用於完整性驗證 |
+| `upgrade.policy` | 是 | 取值：`github-release`、`git`、`http` |
 
 ## 貢獻主題
 
@@ -137,6 +145,7 @@ typora-theme-manager/
         ├── install.py
         ├── uninstall.py
         ├── list.py
+        ├── upgrade.py
         ├── validate.py
         └── help.py
 ```

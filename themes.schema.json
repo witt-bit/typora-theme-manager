@@ -25,17 +25,24 @@
         "home-page": {
             "type": "string"
         },
-        "repository": {
+        "source": {
             "type": "object",
+            "description": "Download source for the current version",
             "properties": {
-                "url": { "type": "string" },
-                "type": {
+                "url": {
                     "type": "string",
-                    "enum": ["github", "gitlab", "gitee", "other"]
+                    "description": "Download URL. ${version} is replaced with the version field."
+                },
+                "sha256": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64,
+                    "pattern": "^[a-fA-F0-9]{64}$",
+                    "description": "SHA-256 checksum of the archive (64 hex chars). Required for integrity verification."
                 }
             },
             "additionalProperties": false,
-            "required": ["url", "type"]
+            "required": ["url", "sha256"]
         },
         "themes": {
             "type": "array",
@@ -68,11 +75,19 @@
                 "check": { "type": "string" },
                 "policy": {
                     "type": "string",
-                    "enum": ["github-release", "gitlab-release", "gitee-release"]
+                    "enum": ["github-release", "gitlab-release", "gitee-release", "git", "http"]
+                },
+                "branch": {
+                    "type": "string",
+                    "description": "Target branch for git-based upgrade (optional, auto-detect if omitted)"
+                },
+                "download": {
+                    "type": "string",
+                    "description": "Download URL template for http-based upgrade. {version} is replaced with the latest version."
                 }
             },
             "additionalProperties": false,
-            "required": ["check", "policy"]
+            "required": ["policy"]
         }
     },
     "additionalProperties": false,
@@ -83,7 +98,7 @@
         "version",
         "license",
         "home-page",
-        "repository",
+        "source",
         "themes",
         "fonts",
         "upgrade"

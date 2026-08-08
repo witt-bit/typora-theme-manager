@@ -10,9 +10,9 @@
     "license": "MIT",
     "license-url": "https://raw.githubusercontent.com/sumruler/typora-theme-phycat/refs/heads/main/LICENSE",
     "home-page": "https://sumruler.github.io/typora-theme-phycat",
-    "repository": {
-        "url": "https://github.com/sumruler/typora-theme-phycat",
-        "type": "github"
+    "source": {
+        "url": "https://github.com/sumruler/typora-theme-phycat/archive/refs/tags/${version}.tar.gz",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "themes": [
         {

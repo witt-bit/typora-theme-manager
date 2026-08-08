@@ -43,12 +43,14 @@ class TyporaTheme:
         self.license = ""
         self.license_url = ""
         self.home_page = ""
-        self.repository_url = ""
-        self.repository_type = ""
+        self.source_url = ""
+        self.source_sha256 = ""
         self.themes: list[ThemeAsset] = []
         self.fonts: list[str] = []
         self.upgrade_check = ""
         self.upgrade_policy = ""
+        self.upgrade_branch = ""
+        self.upgrade_download = ""
 
     @property
     def description(self) -> str:
@@ -82,11 +84,12 @@ class TyporaTheme:
         theme.license_url = json_obj.get("license-url", "")
         theme.home_page = json_obj.get("home-page", "")
 
-        # Repository
-        repo = json_obj.get("repository", {})
-        if repo:
-            theme.repository_url = repo.get("url", "")
-            theme.repository_type = repo.get("type", "")
+        # Source
+        src = json_obj.get("source", {})
+        if src:
+            url = src.get("url", "")
+            theme.source_url = url.replace("${version}", version)
+            theme.source_sha256 = src.get("sha256", "")
 
         # Theme variants
         for item in json_obj.get("themes", []):
@@ -110,5 +113,7 @@ class TyporaTheme:
         if upgrade:
             theme.upgrade_check = upgrade.get("check", "")
             theme.upgrade_policy = upgrade.get("policy", "")
+            theme.upgrade_branch = upgrade.get("branch", "")
+            theme.upgrade_download = upgrade.get("download", "")
 
         return theme

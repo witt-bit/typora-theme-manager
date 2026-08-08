@@ -44,6 +44,12 @@
     "cmd.install.arg_theme": "Theme ID to install",
     "cmd.install.installing": "Installing theme: {name}",
     "cmd.install.linked": "  Linked: {src} -> {dst}",
+    "cmd.install.downloading_latest": "  Downloading {name} {version} (latest)...",
+    "cmd.install.policy_failed": "  ✗ Policy download failed for {name}, falling back to source URL",
+    "cmd.install.no_source": "  ✗ No source URL configured for {name}",
+    "cmd.install.downloading": "  Downloading {url}...",
+    "cmd.install.sha256_mismatch": "  ✗ SHA-256 mismatch for {name} — file may be corrupted or tampered",
+    "cmd.install.download_failed": "  ✗ Failed to download {name}",
     "cmd.install.success": "Theme '{name}' installed successfully!",
 
     // ---- Uninstall command ----
@@ -57,6 +63,23 @@
     "cmd.validate.help": "Validate theme JSON file(s)",
     "cmd.validate.arg_file": "Path to a theme JSON file (omit to validate all files in themes/)",
     "cmd.validate.no_files": "No JSON files found in themes/ directory.",
+
+    // ---- Upgrade command ----
+    "cmd.upgrade.help": "Check and upgrade installed themes",
+    "cmd.upgrade.arg_no_confirm": "Skip confirmation prompt and upgrade automatically",
+    "cmd.upgrade.no_installed": "No installed themes found.",
+    "cmd.upgrade.all_latest": "All themes are up to date.",
+    "cmd.upgrade.confirm": "Upgrade all upgradable themes?",
+    "cmd.upgrade.cancelled": "Upgrade cancelled.",
+    "cmd.upgrade.upgrading": "Upgrading {name} to {version}...",
+    "cmd.upgrade.success": "  ✓ {name} upgraded to {version}",
+    "cmd.upgrade.failed": "  ✗ Failed to upgrade {name}: {error}",
+    "cmd.upgrade.done": "{count} theme package(s) upgraded.",
+    "cmd.upgrade.downloading": "  Downloading {name}...",
+    "cmd.upgrade.no_policy": "  ✗ No upgrade policy for {name}, skipping",
+    "cmd.upgrade.no_download_url": "  ✗ No download URL available for {name}, skipping",
+    "cmd.upgrade.failed_generic": "network or extraction error",
+    "cmd.upgrade.col.latest": "Latest",
 
     // ---- Help command ----
     "cmd.help.help": "Show this help message",

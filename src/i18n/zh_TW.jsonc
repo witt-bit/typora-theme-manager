@@ -44,6 +44,12 @@
     "cmd.install.arg_theme": "要安裝的主題 ID",
     "cmd.install.installing": "正在安裝主題：{name}",
     "cmd.install.linked": "  已連結：{src} -> {dst}",
+    "cmd.install.downloading_latest": "  正在下載 {name} {version}（最新版）...",
+    "cmd.install.policy_failed": "  ✗ {name} 策略下載失敗，降級到 source URL",
+    "cmd.install.no_source": "  ✗ {name} 未設定 source URL",
+    "cmd.install.downloading": "  正在下載 {url}...",
+    "cmd.install.sha256_mismatch": "  ✗ {name} SHA-256 校驗失敗 — 檔案可能已損壞或被竄改",
+    "cmd.install.download_failed": "  ✗ 下載 {name} 失敗",
     "cmd.install.success": "主題 '{name}' 安裝成功！",
 
     // ---- Uninstall command ----
@@ -57,6 +63,23 @@
     "cmd.validate.help": "驗證主題 JSON 檔案",
     "cmd.validate.arg_file": "JSON 檔案路徑（省略則驗證 themes/ 下所有檔案）",
     "cmd.validate.no_files": "themes/ 目錄下沒有找到 JSON 檔案。",
+
+    // ---- Upgrade command ----
+    "cmd.upgrade.help": "檢查並升級已安裝的主題",
+    "cmd.upgrade.arg_no_confirm": "跳過確認提示，自動完成升級",
+    "cmd.upgrade.no_installed": "沒有已安裝的主題。",
+    "cmd.upgrade.all_latest": "所有主題已是最新版本。",
+    "cmd.upgrade.confirm": "是否升級所有可升級的主題？",
+    "cmd.upgrade.cancelled": "已取消升級。",
+    "cmd.upgrade.upgrading": "正在升級 {name} 到 {version}...",
+    "cmd.upgrade.success": "  ✓ {name} 已升級到 {version}",
+    "cmd.upgrade.failed": "  ✗ 升級 {name} 失敗：{error}",
+    "cmd.upgrade.done": "已升級 {count} 個主題套件。",
+    "cmd.upgrade.downloading": "  正在下載 {name}...",
+    "cmd.upgrade.no_policy": "  ✗ {name} 沒有升級策略，跳過",
+    "cmd.upgrade.no_download_url": "  ✗ {name} 沒有可用的下載位址，跳過",
+    "cmd.upgrade.failed_generic": "網路或解壓錯誤",
+    "cmd.upgrade.col.latest": "最新版本",
 
     // ---- Help command ----
     "cmd.help.help": "顯示說明資訊",
