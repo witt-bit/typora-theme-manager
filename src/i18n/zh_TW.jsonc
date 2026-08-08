@@ -77,6 +77,21 @@
     "cmd.search.col.desc": "描述",
     "cmd.search.col.theme": "主題",
 
+    // ---- Info command ----
+    "cmd.info.help": "顯示主題的詳細資訊",
+    "cmd.info.arg_name": "套件名稱或主題 ID",
+    "cmd.info.col.license_url": "授權位址",
+    "cmd.info.col.url": "位址",
+    "cmd.info.col.sha256": "SHA-256",
+    "cmd.info.col.policy": "策略",
+    "cmd.info.col.check": "檢查位址",
+    "cmd.info.col.branch": "分支",
+    "cmd.info.col.download": "下載",
+    "cmd.info.section.source": "下載源",
+    "cmd.info.section.themes": "主題列表",
+    "cmd.info.section.fonts": "字型",
+    "cmd.info.section.upgrade": "升級",
+
     // ---- Upgrade command ----
     "cmd.upgrade.help": "檢查並升級已安裝的主題",
     "cmd.upgrade.arg_no_confirm": "跳過確認提示，自動完成升級",

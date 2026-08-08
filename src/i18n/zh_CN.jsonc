@@ -77,6 +77,21 @@
     "cmd.search.col.desc": "描述",
     "cmd.search.col.theme": "主题",
 
+    // ---- Info command ----
+    "cmd.info.help": "显示主题的详细信息",
+    "cmd.info.arg_name": "包名或主题 ID",
+    "cmd.info.col.license_url": "许可地址",
+    "cmd.info.col.url": "地址",
+    "cmd.info.col.sha256": "SHA-256",
+    "cmd.info.col.policy": "策略",
+    "cmd.info.col.check": "检查地址",
+    "cmd.info.col.branch": "分支",
+    "cmd.info.col.download": "下载",
+    "cmd.info.section.source": "下载源",
+    "cmd.info.section.themes": "主题列表",
+    "cmd.info.section.fonts": "字体",
+    "cmd.info.section.upgrade": "升级",
+
     // ---- Upgrade command ----
     "cmd.upgrade.help": "检查并升级已安装的主题",
     "cmd.upgrade.arg_no_confirm": "跳过确认提示，自动完成升级",
