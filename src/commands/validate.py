@@ -3,7 +3,7 @@ import json
 import sys
 
 from .command import Command, THEMES_DIR
-from src.json5 import load as json5_load
+from src.jsonc import load as jsonc_load
 from src.schema_validator import validate as validate_against_schema, format_error
 from src.i18n import t
 
@@ -29,7 +29,7 @@ class ValidateCommand(Command):
     def execute_internal(self, args):
         try:
             with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
-                schema = json5_load(f)
+                schema = jsonc_load(f)
         except (FileNotFoundError, json.JSONDecodeError, ValueError) as e:
             print(t("error.schema_load_failed", path=SCHEMA_PATH, error=e))
             sys.exit(1)
@@ -44,7 +44,7 @@ class ValidateCommand(Command):
             filepaths = sorted(
                 os.path.join(THEMES_DIR, f)
                 for f in os.listdir(THEMES_DIR)
-                if f.endswith(".json") or f.endswith(".json5")
+                if f.endswith(".jsonc")
             )
             if not filepaths:
                 print(t("cmd.validate.no_files"))
@@ -57,7 +57,7 @@ class ValidateCommand(Command):
 
             try:
                 with open(filepath, "r", encoding="utf-8") as f:
-                    data = json5_load(f)
+                    data = jsonc_load(f)
             except (json.JSONDecodeError, ValueError) as e:
                 print("\N{cross mark}  {}: {} \N{em dash} {}".format(
                     filename, t("validate.invalid_json"), e))

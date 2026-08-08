@@ -6,7 +6,7 @@
 
 ## 这是什么
 
-typora-theme-manager 让你能在命令行下管理 Typora 主题。每个主题以独立的 JSON（或 JSON5）文件存放在 `themes/` 目录下，便于添加、审查和版本管理，就像 Homebrew 的 Formula。
+typora-theme-manager 让你能在命令行下管理 Typora 主题。每个主题以独立的 JSON（或 JSONC）文件存放在 `themes/` 目录下，便于添加、审查和版本管理，就像 Homebrew 的 Formula。
 
 ## 功能
 
@@ -15,7 +15,7 @@ typora-theme-manager 让你能在命令行下管理 Typora 主题。每个主题
 - **校验** 主题定义文件的合法性
 - **多语言**：英语、简体中文、繁體中文，自动检测或通过 `TTM_LANG` 指定
 - **零第三方依赖**：仅使用 Python 标准库
-- **JSON5 支持**：主题文件中可使用 `//` 注释和尾逗号
+- **JSONC 支持**：主题文件中可使用 `//` 注释和尾逗号
 
 ## 环境要求
 
@@ -47,7 +47,7 @@ python3 typora-theme-manager.py uninstall phycats
 python3 typora-theme-manager.py validate
 
 # 校验指定文件
-python3 typora-theme-manager.py validate themes/my-theme.json
+python3 typora-theme-manager.py validate themes/my-theme.jsonc
 
 # 切换语言
 TTM_LANG=en python3 typora-theme-manager.py list
@@ -56,9 +56,9 @@ TTM_LANG=zh_CN python3 typora-theme-manager.py list
 
 ## 主题文件格式
 
-主题文件放在 `themes/` 目录下，JSON 格式（也支持 JSON5，可使用 `//` 注释和尾逗号）。每个文件描述一个主题包，可包含多个变体。
+主题文件放在 `themes/` 目录下，JSON 格式（也支持 JSONC，可使用 `//` 注释和尾逗号）。每个文件描述一个主题包，可包含多个变体。
 
-```json5
+```jsonc
 {
     // 包元数据
     "name": "typora-theme-phycat",
@@ -111,7 +111,7 @@ TTM_LANG=zh_CN python3 typora-theme-manager.py list
 
 ## 贡献主题
 
-1. 在 `themes/` 目录下创建 `.json`（或 `.json5`）文件，按上述格式编写
+1. 在 `themes/` 目录下创建 `.jsonc`文件，按上述格式编写
 2. 运行 `python3 typora-theme-manager.py validate` 检查文件
 3. 提交 PR
 
@@ -122,16 +122,16 @@ typora-theme-manager/
 ├── typora-theme-manager.py      # 入口文件
 ├── themes.schema.json           # 校验用的 JSON Schema
 ├── themes/                      # 主题定义文件
-│   └── *.json / *.json5
+│   └── *.jsonc
 └── src/
-    ├── json5.py                 # 轻量 JSON5 解码器
+    ├── jsonc.py                 # 轻量 JSONC 解码器
     ├── typora_theme.py          # 数据模型
     ├── upgrade_policy.py        # 升级检查策略
     ├── schema_validator.py      # Schema 校验器
     ├── i18n/                    # 翻译文件
-    │   ├── en.json
-    │   ├── zh_CN.json
-    │   └── zh_TW.json
+    │   ├── en.jsonc
+    │   ├── zh_CN.jsonc
+    │   └── zh_TW.jsonc
     └── commands/                # CLI 命令
         ├── command.py
         ├── install.py

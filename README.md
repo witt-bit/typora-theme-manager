@@ -6,7 +6,7 @@ A CLI theme manager for [Typora](https://typora.io) — install, uninstall, list
 
 ## What is it
 
-typora-theme-manager helps you manage Typora themes from the command line. Each theme lives in its own JSON (or JSON5) file under `themes/`, making it easy to add, review, and version-track theme definitions — like Homebrew Formulae.
+typora-theme-manager helps you manage Typora themes from the command line. Each theme lives in its own JSON (or JSONC) file under `themes/`, making it easy to add, review, and version-track theme definitions — like Homebrew Formulae.
 
 ## Features
 
@@ -15,7 +15,7 @@ typora-theme-manager helps you manage Typora themes from the command line. Each 
 - **Validate** theme definition files against schema
 - **i18n**: English, Simplified Chinese, Traditional Chinese — auto-detected or set via `TTM_LANG`
 - **Zero third-party dependencies** — Python standard library only
-- **JSON5 support** — write `//` comments and trailing commas in theme files
+- **JSONC support** — write `//` comments and trailing commas in theme files
 
 ## Requirements
 
@@ -47,7 +47,7 @@ python3 typora-theme-manager.py uninstall phycats
 python3 typora-theme-manager.py validate
 
 # Validate a specific file
-python3 typora-theme-manager.py validate themes/my-theme.json
+python3 typora-theme-manager.py validate themes/my-theme.jsonc
 
 # Switch language
 TTM_LANG=en python3 typora-theme-manager.py list
@@ -56,9 +56,9 @@ TTM_LANG=zh_CN python3 typora-theme-manager.py list
 
 ## Theme file format
 
-Theme files live in `themes/` and use JSON (or JSON5, which allows comments and trailing commas). Each file describes one theme package that may contain multiple variants.
+Theme files live in `themes/` and use JSON (or JSONC, which allows comments and trailing commas). Each file describes one theme package that may contain multiple variants.
 
-```json5
+```jsonc
 {
     // Package metadata
     "name": "typora-theme-phycat",
@@ -111,7 +111,7 @@ Theme files live in `themes/` and use JSON (or JSON5, which allows comments and 
 
 ## Contributing a theme
 
-1. Create a `.json` (or `.json5`) file in `themes/` following the format above
+1. Create a `.jsonc` file in `themes/` following the format above
 2. Run `python3 typora-theme-manager.py validate` to check the file
 3. Submit a PR
 
@@ -122,16 +122,16 @@ typora-theme-manager/
 ├── typora-theme-manager.py      # Entry point
 ├── themes.schema.json           # JSON Schema for validation
 ├── themes/                      # Theme definition files
-│   └── *.json / *.json5
+│   └── *.jsonc
 └── src/
-    ├── json5.py                 # Minimal JSON5 decoder
+    ├── jsonc.py                 # Minimal JSONC decoder
     ├── typora_theme.py          # Data model
     ├── upgrade_policy.py        # Upgrade check policies
     ├── schema_validator.py      # Schema validator
     ├── i18n/                    # Translations
-    │   ├── en.json
-    │   ├── zh_CN.json
-    │   └── zh_TW.json
+    │   ├── en.jsonc
+    │   ├── zh_CN.jsonc
+    │   └── zh_TW.jsonc
     └── commands/                # CLI commands
         ├── command.py
         ├── install.py

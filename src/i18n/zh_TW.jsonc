@@ -1,6 +1,8 @@
 {
+    // ---- App ----
     "app.version": "typora-theme-manager 版本 {version}",
 
+    // ---- Errors ----
     "error.lock": "錯誤：已有另一個 typora-theme-manager 執行個體在執行，或鎖定檔案已過期",
     "error.typora_not_installed": "錯誤：Typora 未安裝。請先安裝 Typora。",
     "error.typora_install_mac": "你可以透過 Homebrew 安裝 Typora：brew install --cask typora",
@@ -13,12 +15,15 @@
     "error.schema_load_failed": "錯誤：載入 Schema 失敗 {path}：{error}",
     "error.no_matching_command": "錯誤：沒有符合的命令",
 
+    // ---- Warnings ----
     "warn.json_skip": "警告：跳過無效的 JSON 檔案 {file}：{error}",
     "warn.skip": "警告：跳過 {file}：{error}",
 
+    // ---- Parser ----
     "parser.subparsers_help": "可用命令",
     "parser.epilog": "範例：\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
 
+    // ---- List command ----
     "cmd.list.help": "列出所有主題及安裝狀態",
     "cmd.list.no_themes": "沒有可用主題。",
     "cmd.list.col.num": "#",
@@ -34,23 +39,29 @@
     "cmd.list.type_package": "套件",
     "cmd.list.upgrade_none": "無",
 
+    // ---- Install command ----
     "cmd.install.help": "安裝指定 ID 的主題",
     "cmd.install.arg_theme": "要安裝的主題 ID",
     "cmd.install.installing": "正在安裝主題：{name}",
     "cmd.install.linked": "  已連結：{src} -> {dst}",
     "cmd.install.success": "主題 '{name}' 安裝成功！",
 
+    // ---- Uninstall command ----
     "cmd.uninstall.help": "解除安裝指定 ID 的主題",
     "cmd.uninstall.arg_theme": "要解除安裝的主題 ID",
     "cmd.uninstall.uninstalling": "正在解除安裝主題：{name}",
     "cmd.uninstall.removed": "  已移除：{path}",
     "cmd.uninstall.success": "主題 '{name}' 解除安裝成功！",
 
+    // ---- Validate command ----
     "cmd.validate.help": "驗證主題 JSON 檔案",
     "cmd.validate.arg_file": "JSON 檔案路徑（省略則驗證 themes/ 下所有檔案）",
     "cmd.validate.no_files": "themes/ 目錄下沒有找到 JSON 檔案。",
+
+    // ---- Help command ----
     "cmd.help.help": "顯示說明資訊",
 
+    // ---- Validate messages ----
     "validate.invalid_json": "無效 JSON",
     "validate.file_not_found": "檔案找不到",
     "validate.errors_summary": "{count} 個錯誤",
@@ -63,6 +74,7 @@
     "validate.missing_required": "{path}.{field}：缺少必要欄位",
     "validate.array_min_items": "{path}：至少需要 {min} 個元素，實際為 {got}",
 
+    // ---- Type names (for schema validation errors) ----
     "type.object": "物件",
     "type.array": "陣列",
     "type.boolean": "布林",
