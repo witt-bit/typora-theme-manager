@@ -40,7 +40,8 @@ class InfoCommand(Command):
         pkg_type = t("cmd.list.type_package") if pkg.is_package() else t("cmd.list.type_theme")
 
         # Header
-        print("{} {}  [{}]".format(pkg.name, pkg.version, pkg_type))
+        ver = " " + pkg.version if pkg.version else ""
+        print("{}{}  [{}]".format(pkg.name, ver, pkg_type))
         print()
 
         # Metadata — reuse shared label keys from search command
@@ -65,8 +66,9 @@ class InfoCommand(Command):
             print()
             print("  {}:".format(t("cmd.info.section.source")))
             print("    {}: {}".format(t("cmd.info.col.url"), pkg.source_url))
-            print("    {}: {}".format(t("cmd.info.col.sha256"),
-                                      pkg.source_sha256))
+            if pkg.source_sha256:
+                print("    {}: {}".format(t("cmd.info.col.sha256"),
+                                          pkg.source_sha256))
 
         # Theme variants
         if pkg.themes:

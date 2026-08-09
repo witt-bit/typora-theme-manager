@@ -1,0 +1,32 @@
+{
+    "name": "typora-latex-theme",
+    "description": {
+        "default": "A theme disguising Typora into Chinese LaTeX style, perfect for lightweight course papers",
+        "zh_CN": "将 Typora 伪装成 LaTeX 中文样式主题，本科生轻量级课程论文撰写的好帮手",
+        "zh_TW": "將 Typora 偽裝成 LaTeX 中文樣式主題，本科生輕量級課程論文撰寫的好幫手"
+    },
+    "author": "Keldos-Li",
+    "version": "v0.3.3",
+    "license": "GPL-3.0",
+    "license-url": "https://raw.githubusercontent.com/Keldos-Li/typora-latex-theme/main/LICENSE",
+    "home-page": "https://github.com/Keldos-Li/typora-latex-theme",
+    "source": {
+        "url": "https://github.com/Keldos-Li/typora-latex-theme/archive/refs/tags/${version}.tar.gz",
+        "sha256": "ff5cb5f0f946b37cf3037fb7ef6b86f21063bfd72a90c4ccf1cdf22c8dd1f1d9"
+    },
+    "themes": [
+        {
+            "id": "latex",
+            "name": {"default": "LaTeX Light", "zh_CN": "LaTeX 浅色", "zh_TW": "LaTeX 淺色"}
+        },
+        {
+            "id": "latex-dark",
+            "name": {"default": "LaTeX Dark", "zh_CN": "LaTeX 深色", "zh_TW": "LaTeX 深色"},
+            "mode": "dark"
+        }
+    ],
+    "upgrade": {
+        "check": "https://api.github.com/repos/Keldos-Li/typora-latex-theme/releases/latest",
+        "policy": "github-release"
+    }
+}

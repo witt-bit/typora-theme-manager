@@ -1,0 +1,35 @@
+{
+    "name": "drake-typora-theme",
+    "description": {
+        "default": "A collection of elegant Typora themes featuring 12 unique styles",
+        "zh_CN": "十二种优雅主题风格合集：Material、Google、JetBrains、Vue、掘金、Purple、Ayu 等",
+        "zh_TW": "十二種優雅主題風格合集：Material、Google、JetBrains、Vue、掘金、Purple、Ayu 等"
+    },
+    "author": "liangjingkanji",
+    "version": "2.9.6",
+    "license": "MIT",
+    "license-url": "https://raw.githubusercontent.com/liangjingkanji/DrakeTyporaTheme/master/LICENSE",
+    "home-page": "https://theme.typora.io/theme/Drake/",
+    "source": {
+        "url": "https://github.com/liangjingkanji/DrakeTyporaTheme/archive/refs/tags/${version}.tar.gz",
+        "sha256": "b1c5bf54340e1ddbb3d7f3b7def7bf62cac4a8f19f5544e6948a36497d350195"
+    },
+    "themes": [
+        {"id": "drake", "name": {"default": "Drake", "zh_CN": "Drake 默认", "zh_TW": "Drake 預設"}},
+        {"id": "drake-light", "name": {"default": "Drake Light", "zh_CN": "Drake 浅色", "zh_TW": "Drake 淺色"}},
+        {"id": "drake-vue", "name": {"default": "Drake Vue", "zh_CN": "Drake Vue", "zh_TW": "Drake Vue"}},
+        {"id": "drake-google", "name": {"default": "Drake Google", "zh_CN": "Drake Google", "zh_TW": "Drake Google"}},
+        {"id": "drake-jb", "name": {"default": "Drake JetBrains", "zh_CN": "Drake JetBrains", "zh_TW": "Drake JetBrains"}},
+        {"id": "drake-juejin", "name": {"default": "Drake Juejin", "zh_CN": "Drake 掘金", "zh_TW": "Drake 掘金"}},
+        {"id": "drake-dark", "name": {"default": "Drake Dark", "zh_CN": "Drake 暗色", "zh_TW": "Drake 暗色"}, "mode": "dark"},
+        {"id": "drake-black", "name": {"default": "Drake Black", "zh_CN": "Drake 纯黑", "zh_TW": "Drake 純黑"}, "mode": "dark"},
+        {"id": "drake-ayu", "name": {"default": "Drake Ayu", "zh_CN": "Drake Ayu", "zh_TW": "Drake Ayu"}, "mode": "dark"},
+        {"id": "drake-purple", "name": {"default": "Drake Purple", "zh_CN": "Drake 暗紫", "zh_TW": "Drake 暗紫"}, "mode": "dark"},
+        {"id": "drake-vue3", "name": {"default": "Drake Vue3", "zh_CN": "Drake Vue3", "zh_TW": "Drake Vue3"}, "mode": "dark"},
+        {"id": "drake-material", "name": {"default": "Drake Material", "zh_CN": "Drake Material", "zh_TW": "Drake Material"}, "mode": "dark"}
+    ],
+    "upgrade": {
+        "check": "https://api.github.com/repos/liangjingkanji/DrakeTyporaTheme/releases/latest",
+        "policy": "github-release"
+    }
+}

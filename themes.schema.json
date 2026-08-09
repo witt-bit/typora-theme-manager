@@ -42,7 +42,7 @@
                 }
             },
             "additionalProperties": false,
-            "required": ["url", "sha256"]
+            "required": ["url"]
         },
         "themes": {
             "type": "array",
@@ -112,7 +112,6 @@
         "name",
         "description",
         "author",
-        "version",
         "license",
         "home-page",
         "source",

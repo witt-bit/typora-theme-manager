@@ -1,0 +1,29 @@
+{
+    "name": "typora-vue-theme",
+    "description": {
+        "default": "A Typora theme inspired by Vue document style",
+        "zh_CN": "一个类似于 Vue 文档风格的 Typora 主题",
+        "zh_TW": "一個類似於 Vue 文件風格的 Typora 主題"
+    },
+    "author": "blinkfox",
+    "license": "Apache-2.0",
+    "license-url": "https://raw.githubusercontent.com/blinkfox/typora-vue-theme/master/LICENSE",
+    "home-page": "https://theme.typora.io/theme/Vue/",
+    "source": {
+        "url": "https://github.com/blinkfox/typora-vue-theme.git"
+    },
+    "themes": [
+        {
+            "id": "vue",
+            "name": {"default": "Vue", "zh_CN": "Vue 浅色", "zh_TW": "Vue 淺色"}
+        },
+        {
+            "id": "vue-dark",
+            "name": {"default": "Vue Dark", "zh_CN": "Vue 暗色", "zh_TW": "Vue 暗色"},
+            "mode": "dark"
+        }
+    ],
+    "upgrade": {
+        "policy": "git"
+    }
+}
