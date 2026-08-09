@@ -1,0 +1,34 @@
+#!/usr/bin/env sh
+# ttm — Typora Theme Manager wrapper for Linux / macOS
+#
+# Auto-detects Python 3 and runs typora-theme-manager.py from the same directory.
+#
+# Usage:  ttm list | ttm install <id> | ttm validate  ...
+
+set -e
+
+# Resolve the script's own directory (handles symlinks)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MAIN="$SCRIPT_DIR/typora-theme-manager.py"
+
+# ---- find python3 ----
+PYTHON=""
+for candidate in python3 python; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+        # Check major version ≥ 3
+        ver_out="$("$candidate" --version 2>&1 || true)"
+        major=$(echo "$ver_out" | sed -nE 's/.*[^0-9]([0-9]+)\.[0-9]+.*/\1/p')
+        if [ -n "$major" ] && [ "$major" -ge 3 ] 2>/dev/null; then
+            PYTHON="$candidate"
+            break
+        fi
+    fi
+done
+
+if [ -z "$PYTHON" ]; then
+    echo "Error: Python 3.9+ is required but was not found in PATH." >&2
+    echo "Install it from https://www.python.org/downloads/" >&2
+    exit 1
+fi
+
+exec "$PYTHON" "$MAIN" "$@"

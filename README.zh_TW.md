@@ -31,33 +31,50 @@ cd typora-theme-manager
 
 無需 `pip install`，無需虛擬環境。
 
+### PATH（可選）
+
+將倉庫目錄添加到 `PATH` 後，可在任意位置使用 `ttm` 快捷命令：
+
+```bash
+# Linux / macOS — 添加到 ~/.bashrc 或 ~/.zshrc
+export PATH="$PATH:/path/to/typora-theme-manager"
+
+# Windows (PowerShell) — 添加到 $PROFILE
+$env:Path += ";C:\path\to\typora-theme-manager"
+```
+
+包裝腳本會自動探測你的 Python 3 安裝路徑：
+- `ttm` — Linux / macOS (bash)
+- `ttm.cmd` — Windows CMD
+- `ttm.ps1` — Windows PowerShell
+
 ## 用法
 
 ```bash
 # 列出所有主題
-python3 typora-theme-manager.py list
+ttm list
 
 # 安裝主題（使用變體 ID）
-python3 typora-theme-manager.py install phycats
+ttm install phycats
 
 # 解除安裝
-python3 typora-theme-manager.py uninstall phycats
+ttm uninstall phycats
 
 # 校驗所有主題檔案
-python3 typora-theme-manager.py validate
+ttm validate
 
 # 校驗指定檔案
-python3 typora-theme-manager.py validate themes/my-theme.jsonc
+ttm validate themes/my-theme.jsonc
 
 # 檢查並升級已安裝的主題
-python3 typora-theme-manager.py upgrade
+ttm upgrade
 
 # 自動升級（無需確認）
-python3 typora-theme-manager.py upgrade --no-confirm
+ttm upgrade --no-confirm
 
 # 切換語言
-TTM_LANG=en python3 typora-theme-manager.py list
-TTM_LANG=zh_TW python3 typora-theme-manager.py list
+TTM_LANG=en ttm list
+TTM_LANG=zh_TW ttm list
 ```
 
 ## 主題檔案格式

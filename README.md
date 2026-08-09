@@ -31,33 +31,50 @@ cd typora-theme-manager
 
 No `pip install`, no virtual environment required.
 
+### PATH (optional)
+
+Add the repo directory to your `PATH` to use the `ttm` shortcut from anywhere:
+
+```bash
+# Linux / macOS — add to ~/.bashrc or ~/.zshrc
+export PATH="$PATH:/path/to/typora-theme-manager"
+
+# Windows (PowerShell) — add to your $PROFILE
+$env:Path += ";C:\path\to\typora-theme-manager"
+```
+
+The wrapper scripts auto-detect your Python 3 installation:
+- `ttm` — Linux / macOS (bash)
+- `ttm.cmd` — Windows CMD
+- `ttm.ps1` — Windows PowerShell
+
 ## Usage
 
 ```bash
 # List all themes
-python3 typora-theme-manager.py list
+ttm list
 
 # Install a theme by variant ID
-python3 typora-theme-manager.py install phycats
+ttm install phycats
 
 # Uninstall
-python3 typora-theme-manager.py uninstall phycats
+ttm uninstall phycats
 
 # Validate all theme files
-python3 typora-theme-manager.py validate
+ttm validate
 
 # Validate a specific file
-python3 typora-theme-manager.py validate themes/my-theme.jsonc
+ttm validate themes/my-theme.jsonc
 
 # Check and upgrade installed themes
-python3 typora-theme-manager.py upgrade
+ttm upgrade
 
 # Auto-upgrade without confirmation
-python3 typora-theme-manager.py upgrade --no-confirm
+ttm upgrade --no-confirm
 
 # Switch language
-TTM_LANG=en python3 typora-theme-manager.py list
-TTM_LANG=zh_CN python3 typora-theme-manager.py list
+TTM_LANG=en ttm list
+TTM_LANG=zh_CN ttm list
 ```
 
 ## Theme file format
