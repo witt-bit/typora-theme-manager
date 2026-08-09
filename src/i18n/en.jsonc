@@ -10,7 +10,6 @@
     "error.unsupported_os": "Error: Unsupported operating system: {os}",
     "error.themes_dir_missing": "Error: themes directory not found at {path}",
     "error.theme_not_found": "Error: Theme '{name}' not found",
-    "error.available_themes": "Available themes: {names}",
     "error.theme_dir_missing": "Error: Theme directory '{dir}' not found",
     "error.schema_load_failed": "Error: Failed to load schema from {path}: {error}",
     "error.no_matching_command": "Error: no matching command",
@@ -21,13 +20,13 @@
 
     // ---- Parser ----
     "parser.subparsers_help": "Available commands",
-    "parser.epilog": "Examples:\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
+    "parser.epilog": "Examples:\n  ttm install phycat-dark\n  ttm install mdmdt --package\n  ttm uninstall phycat-dark\n  ttm uninstall mdmdt --package\n  ttm list",
 
     // ---- List command ----
     "cmd.list.help": "List all themes with installation status",
     "cmd.list.no_themes": "No themes available.",
     "cmd.list.col.num": "#",
-    "cmd.list.col.type": "Type",
+    "cmd.list.col.pkg": "Package",
     "cmd.list.col.id": "ID",
     "cmd.list.col.name": "Name",
     "cmd.list.col.ver": "Ver",
@@ -41,9 +40,13 @@
 
     // ---- Install command ----
     "cmd.install.help": "Install a theme by ID",
-    "cmd.install.arg_theme": "Theme ID to install",
+    "cmd.install.arg_theme": "Theme ID or package name to install",
+    "cmd.install.arg_package": "Treat argument as a package name, install all variants",
+    "cmd.install.package_header": "Installing package '{name}' ({count} variants):",
     "cmd.install.installing": "Installing theme: {name}",
     "cmd.install.linked": "  Linked: {src} -> {dst}",
+    "cmd.install.linked_css": "  {file}  →  {name}",
+    "cmd.install.css_missing": "  ✗ {name}: CSS file '{css}' not found in package",
     "cmd.install.downloading_latest": "  Downloading {name} {version} (latest)...",
     "cmd.install.policy_failed": "  ✗ Policy download failed for {name}, falling back to source URL",
     "cmd.install.no_source": "  ✗ No source URL configured for {name}",
@@ -54,10 +57,17 @@
 
     // ---- Uninstall command ----
     "cmd.uninstall.help": "Uninstall a theme by ID",
-    "cmd.uninstall.arg_theme": "Theme ID to uninstall",
+    "cmd.uninstall.arg_theme": "Theme ID or package name to uninstall",
+    "cmd.uninstall.arg_package": "Treat argument as a package name, uninstall all variants",
+    "cmd.uninstall.package_header": "Uninstalling package '{name}' ({count} variants):",
     "cmd.uninstall.uninstalling": "Uninstalling theme: {name}",
     "cmd.uninstall.removed": "  Removed: {path}",
+    "cmd.uninstall.removed_css": "  {file}  ✓  {name}",
     "cmd.uninstall.success": "Theme '{name}' uninstalled successfully!",
+
+    // ---- Shared errors ----
+    "error.package_not_found": "Error: Package '{name}' not found",
+    "error.did_you_mean": "Did you mean:{names}",
 
     // ---- Validate command ----
     "cmd.validate.help": "Validate theme JSON file(s)",

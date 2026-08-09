@@ -40,7 +40,7 @@ class InfoCommand(Command):
         pkg_type = t("cmd.list.type_package") if pkg.is_package() else t("cmd.list.type_theme")
 
         # Header
-        ver = " " + pkg.version if pkg.version else ""
+        ver = " " + pkg.version.lstrip("v") if pkg.version else ""
         print("{}{}  [{}]".format(pkg.name, ver, pkg_type))
         print()
 

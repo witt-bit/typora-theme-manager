@@ -6,12 +6,12 @@
         "zh_TW": "將 Typora 偽裝成 LaTeX 中文樣式主題，本科生輕量級課程論文撰寫的好幫手"
     },
     "author": "Keldos-Li",
-    "version": "v0.3.3",
+    "version": "0.3.3",
     "license": "GPL-3.0",
     "license-url": "https://raw.githubusercontent.com/Keldos-Li/typora-latex-theme/main/LICENSE",
     "home-page": "https://github.com/Keldos-Li/typora-latex-theme",
     "source": {
-        "url": "https://github.com/Keldos-Li/typora-latex-theme/archive/refs/tags/${version}.tar.gz",
+        "url": "https://github.com/Keldos-Li/typora-latex-theme/archive/refs/tags/v${version}.tar.gz",
         "sha256": "ff5cb5f0f946b37cf3037fb7ef6b86f21063bfd72a90c4ccf1cdf22c8dd1f1d9"
     },
     "themes": [

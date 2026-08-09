@@ -6,12 +6,12 @@
         "zh_TW": "Typora 極簡文件主題，包含亮色和暗色兩種主題"
     },
     "author": "cayxc",
-    "version": "v0.2.11",
+    "version": "0.2.11",
     "license": "Apache-2.0",
     "license-url": "https://raw.githubusercontent.com/cayxc/Mdmdt/main/LICENSE",
     "home-page": "https://theme.typoraio.cn/theme/Mdmdt/",
     "source": {
-        "url": "https://github.com/cayxc/Mdmdt/archive/refs/tags/${version}.tar.gz",
+        "url": "https://github.com/cayxc/Mdmdt/archive/refs/tags/v${version}.tar.gz",
         "sha256": "4a082e093fc015023b508d863dadbddb3e3445b87032e07bd4c9056aaca3567c"
     },
     "themes": [

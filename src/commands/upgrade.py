@@ -5,9 +5,14 @@ from .list import _wjust
 from src.i18n import t
 from src.upgrade_policy import get_upgrade_policy
 
-# ANSI escape codes
-_GREEN = "\033[32m"
-_RESET = "\033[0m"
+# ANSI terminal colours
+_RESET   = "\033[0m"
+_BOLD    = "\033[1m"
+_DIM     = "\033[2m"
+_CYAN    = "\033[36m"
+_GREEN   = "\033[32m"
+_YELLOW  = "\033[33m"
+_BLUE    = "\033[34m"
 
 
 class UpgradeCommand(Command):
@@ -91,35 +96,43 @@ class UpgradeCommand(Command):
     def _print_table(self, rows):
         """Print the upgrade status table."""
         cols = [
-            ("cmd.list.col.num",    3),
-            ("cmd.list.col.type",  10),
-            ("cmd.list.col.id",    20),
-            ("cmd.list.col.name",  20),
-            ("cmd.list.col.ver",    8),
+            ("cmd.list.col.num",        3),
+            ("cmd.list.col.pkg",       22),
+            ("cmd.list.col.id",        20),
+            ("cmd.list.col.name",      20),
+            ("cmd.list.col.ver",        8),
             ("cmd.upgrade.col.latest", 10),
         ]
 
-        header = " ".join(_wjust(t(k), w) for k, w in cols)
-        separator = " ".join("-" * w for _, w in cols)
+        header = _BOLD + _CYAN + " ".join(
+            _wjust(t(k), w) for k, w in cols) + _RESET
+        separator = _DIM + " ".join("-" * w for _, w in cols) + _RESET
 
         print(header)
         print(separator)
 
+        prev_pkg = None
         for i, (pkg, asset, current_ver, latest_ver, has_upgrade) in enumerate(rows, 1):
-            theme_type = (
-                t("cmd.list.type_package") if pkg.is_package()
-                else t("cmd.list.type_theme")
-            )
-            vals = [str(i), theme_type, asset.id, asset.name,
-                    current_ver, latest_ver]
+            # Merge cells: show pkg.name only on first row of each group
+            if pkg.name != prev_pkg:
+                pkg_display = _BLUE + _BOLD + _wjust(pkg.name, 22) + _RESET
+            else:
+                pkg_display = _DIM + _wjust("", 22) + _RESET
+            prev_pkg = pkg.name
+
+            num_display = _DIM + _wjust(str(i), 3) + _RESET
 
             if has_upgrade:
-                row = _GREEN + " ".join(
-                    _wjust(v, w) for v, (_, w) in zip(vals, cols)) + _RESET
+                latest_display = _GREEN + _wjust(latest_ver, 10) + _RESET
             else:
-                row = " ".join(
-                    _wjust(v, w) for v, (_, w) in zip(vals, cols))
-            print(row)
+                latest_display = _DIM + _wjust(latest_ver, 10) + _RESET
+
+            vals = [num_display, pkg_display,
+                    _wjust(asset.id, 20),
+                    _wjust(asset.name, 20),
+                    _wjust(current_ver.lstrip("v") or current_ver, 8),
+                    latest_display]
+            print(" ".join(vals))
 
     def _do_upgrade(self, upgradable):
         """Perform upgrade for each package via its upgrade policy."""

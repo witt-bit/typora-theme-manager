@@ -10,7 +10,6 @@
     "error.unsupported_os": "错误：不支持的操作系统：{os}",
     "error.themes_dir_missing": "错误：themes 目录不存在：{path}",
     "error.theme_not_found": "错误：未找到主题 '{name}'",
-    "error.available_themes": "可用主题：{names}",
     "error.theme_dir_missing": "错误：主题目录不存在：'{dir}'",
     "error.schema_load_failed": "错误：加载 Schema 失败 {path}：{error}",
     "error.no_matching_command": "错误：没有匹配的命令",
@@ -21,13 +20,13 @@
 
     // ---- Parser ----
     "parser.subparsers_help": "可用命令",
-    "parser.epilog": "示例：\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
+    "parser.epilog": "示例：\n  ttm install phycat-dark\n  ttm install mdmdt --package\n  ttm uninstall phycat-dark\n  ttm uninstall mdmdt --package\n  ttm list",
 
     // ---- List command ----
     "cmd.list.help": "列出所有主题及安装状态",
     "cmd.list.no_themes": "没有可用主题。",
     "cmd.list.col.num": "#",
-    "cmd.list.col.type": "类型",
+    "cmd.list.col.pkg": "包名",
     "cmd.list.col.id": "ID",
     "cmd.list.col.name": "名称",
     "cmd.list.col.ver": "版本",
@@ -41,9 +40,13 @@
 
     // ---- Install command ----
     "cmd.install.help": "安装指定 ID 的主题",
-    "cmd.install.arg_theme": "要安装的主题 ID",
+    "cmd.install.arg_theme": "要安装的主题 ID 或包名",
+    "cmd.install.arg_package": "将参数视为包名，安装包内所有主题变体",
+    "cmd.install.package_header": "正在安装包 '{name}'（共 {count} 个变体）：",
     "cmd.install.installing": "正在安装主题：{name}",
     "cmd.install.linked": "  已链接：{src} -> {dst}",
+    "cmd.install.linked_css": "  {file}  →  {name}",
+    "cmd.install.css_missing": "  ✗ {name}：CSS 文件 '{css}' 未在包中找到",
     "cmd.install.downloading_latest": "  正在下载 {name} {version}（最新版）...",
     "cmd.install.policy_failed": "  ✗ {name} 策略下载失败，降级到 source URL",
     "cmd.install.no_source": "  ✗ {name} 未配置 source URL",
@@ -54,10 +57,17 @@
 
     // ---- Uninstall command ----
     "cmd.uninstall.help": "卸载指定 ID 的主题",
-    "cmd.uninstall.arg_theme": "要卸载的主题 ID",
+    "cmd.uninstall.arg_theme": "要卸载的主题 ID 或包名",
+    "cmd.uninstall.arg_package": "将参数视为包名，卸载包内所有主题变体",
+    "cmd.uninstall.package_header": "正在卸载包 '{name}'（共 {count} 个变体）：",
     "cmd.uninstall.uninstalling": "正在卸载主题：{name}",
     "cmd.uninstall.removed": "  已移除：{path}",
+    "cmd.uninstall.removed_css": "  {file}  ✓  {name}",
     "cmd.uninstall.success": "主题 '{name}' 卸载成功！",
+
+    // ---- Shared errors ----
+    "error.package_not_found": "错误：未找到主题包 '{name}'",
+    "error.did_you_mean": "你想找的是不是：{names}",
 
     // ---- Validate command ----
     "cmd.validate.help": "校验主题 JSON 文件",

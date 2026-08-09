@@ -10,7 +10,6 @@
     "error.unsupported_os": "錯誤：不支援的作業系統：{os}",
     "error.themes_dir_missing": "錯誤：themes 目錄不存在：{path}",
     "error.theme_not_found": "錯誤：找不到主題 '{name}'",
-    "error.available_themes": "可用主題：{names}",
     "error.theme_dir_missing": "錯誤：主題目錄不存在：'{dir}'",
     "error.schema_load_failed": "錯誤：載入 Schema 失敗 {path}：{error}",
     "error.no_matching_command": "錯誤：沒有符合的命令",
@@ -21,13 +20,13 @@
 
     // ---- Parser ----
     "parser.subparsers_help": "可用命令",
-    "parser.epilog": "範例：\n  typora-theme-manager install phycat-dark\n  typora-theme-manager uninstall phycat-dark\n  typora-theme-manager list",
+    "parser.epilog": "範例：\n  ttm install phycat-dark\n  ttm install mdmdt --package\n  ttm uninstall phycat-dark\n  ttm uninstall mdmdt --package\n  ttm list",
 
     // ---- List command ----
     "cmd.list.help": "列出所有主題及安裝狀態",
     "cmd.list.no_themes": "沒有可用主題。",
     "cmd.list.col.num": "#",
-    "cmd.list.col.type": "類型",
+    "cmd.list.col.pkg": "套件名稱",
     "cmd.list.col.id": "ID",
     "cmd.list.col.name": "名稱",
     "cmd.list.col.ver": "版本",
@@ -41,9 +40,13 @@
 
     // ---- Install command ----
     "cmd.install.help": "安裝指定 ID 的主題",
-    "cmd.install.arg_theme": "要安裝的主題 ID",
+    "cmd.install.arg_theme": "要安裝的主題 ID 或套件名稱",
+    "cmd.install.arg_package": "將參數視為套件名稱，安裝套件內所有主題變體",
+    "cmd.install.package_header": "正在安裝套件 '{name}'（共 {count} 個變體）：",
     "cmd.install.installing": "正在安裝主題：{name}",
     "cmd.install.linked": "  已連結：{src} -> {dst}",
+    "cmd.install.linked_css": "  {file}  →  {name}",
+    "cmd.install.css_missing": "  ✗ {name}：CSS 檔案 '{css}' 未在套件中找到",
     "cmd.install.downloading_latest": "  正在下載 {name} {version}（最新版）...",
     "cmd.install.policy_failed": "  ✗ {name} 策略下載失敗，降級到 source URL",
     "cmd.install.no_source": "  ✗ {name} 未設定 source URL",
@@ -54,10 +57,17 @@
 
     // ---- Uninstall command ----
     "cmd.uninstall.help": "解除安裝指定 ID 的主題",
-    "cmd.uninstall.arg_theme": "要解除安裝的主題 ID",
+    "cmd.uninstall.arg_theme": "要解除安裝的主題 ID 或套件名稱",
+    "cmd.uninstall.arg_package": "將參數視為套件名稱，解除安裝套件內所有主題變體",
+    "cmd.uninstall.package_header": "正在解除安裝套件 '{name}'（共 {count} 個變體）：",
     "cmd.uninstall.uninstalling": "正在解除安裝主題：{name}",
     "cmd.uninstall.removed": "  已移除：{path}",
+    "cmd.uninstall.removed_css": "  {file}  ✓  {name}",
     "cmd.uninstall.success": "主題 '{name}' 解除安裝成功！",
+
+    // ---- Shared errors ----
+    "error.package_not_found": "錯誤：找不到主題套件 '{name}'",
+    "error.did_you_mean": "你想找的是不是：{names}",
 
     // ---- Validate command ----
     "cmd.validate.help": "驗證主題 JSON 檔案",

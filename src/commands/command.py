@@ -118,6 +118,21 @@ class Command:
                 pairs.append((pkg, asset))
         return pairs
 
+    def find_package_by_name(self, name: str):
+        """Find a theme package by its name field (exact match)."""
+        for pkg in self.load_themes():
+            if pkg.name == name:
+                return pkg
+        return None
+
+    def fuzzy_find_packages(self, name: str) -> list[str]:
+        """Return a list of package names that contain *name* as a substring."""
+        names = []
+        for pkg in self.load_themes():
+            if name.lower() in pkg.name.lower():
+                names.append(pkg.name)
+        return names
+
     # ---- Upgrade checking ----
 
     def check_upgrade(self, theme):
