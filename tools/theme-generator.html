@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typora Theme JSONC Generator</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --card: #fff;
+  --border: #ddd;
+  --text: #333;
+  --muted: #888;
+  --accent: #3e69d7;
+  --accent-hover: #2c54c2;
+  --danger: #e30f2e;
+  --success: #03b736;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh;
+}
+header {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 14px 24px; display: flex; align-items: center; gap: 12px;
+}
+header h1 { font-size: 18px; font-weight: 700; }
+header span { color: var(--muted); font-size: 12px; }
+
+main { display: flex; gap: 40px; height: calc(100vh - 57px); padding: 0px 30px 0 32px; }
+
+/* ----- form panel (left) ----- */
+.form-panel {
+  flex: 0 0 auto; overflow-y: auto; padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 20px; width: 800px;
+}
+
+/* ----- preview panel (right) ----- */
+.preview-panel {
+  flex: 1; min-width: 420px; background: #1e1e2e; color: #cdd6f4;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  margin: 20px 0;
+}
+section {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px;
+}
+section h3 {
+  font-size: 14px; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+  color: var(--accent);
+}
+section h3 .icon { font-size: 16px; }
+
+.form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.form-row:last-child { margin-bottom: 0; }
+.form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.form-group label .req { color: var(--danger); }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; font-family: inherit; transition: border-color .15s;
+  background: #fafafa;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--accent); background: #fff;
+}
+.form-group input.error, .form-group select.error { border-color: var(--danger); }
+.form-group .hint { font-size: 11px; color: var(--muted); }
+.form-group .err-msg { font-size: 11px; color: var(--danger); display: none; }
+.form-group input.error + .err-msg { display: block; }
+
+.i18n-group { border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+.i18n-group .i18n-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.i18n-group .i18n-row:last-child { margin-bottom: 0; }
+.i18n-group .i18n-row span { font-size: 11px; color: var(--muted); min-width: 44px; }
+.i18n-group .i18n-row input { flex: 1; }
+
+.i18n-picker { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.i18n-picker select { width: 130px; flex: none; }
+.i18n-picker input { flex: 1; }
+.i18n-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #e8ecf4; padding: 3px 8px; border-radius: 4px;
+  font-size: 11px; margin: 2px;
+}
+.i18n-tag .i18n-lang { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.i18n-tag .i18n-close { cursor: pointer; font-size: 14px; opacity: .5; }
+.i18n-tag .i18n-close:hover { opacity: 1; color: var(--danger); }
+.i18n-entry-list { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; min-height: 4px; }
+.i18n-error .i18n-picker input,
+.i18n-error .i18n-picker select { border-color: var(--danger); }
+
+/* theme variant card */
+.theme-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 10px; position: relative;
+  background: #fafbfc;
+}
+.theme-card .card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.theme-card .card-header strong { font-size: 13px; }
+.theme-card .btn-del {
+  background: none; border: none; color: var(--danger); cursor: pointer;
+  font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px;
+}
+.theme-card .btn-del:hover { background: #fde8ec; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 16px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--card); transition: all .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:disabled, .btn-disabled {
+  opacity: .35; cursor: not-allowed; background: #eee; color: #aaa; border-color: var(--border);
+}
+.btn:disabled:hover, .btn-disabled:hover { border-color: var(--border); color: #aaa; }
+.btn-primary {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-add { color: var(--accent); border-style: dashed; }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--accent); color: #fff; padding: 2px 8px;
+  border-radius: 4px; font-size: 11px;
+}
+.tag .tag-close {
+  cursor: pointer; font-size: 14px; line-height: 1; opacity: .7;
+}
+.tag .tag-close:hover { opacity: 1; }
+.tag-input {
+  flex: 1; min-width: 120px; padding: 4px 8px; border: 1px dashed var(--border);
+  border-radius: 4px; font-size: 12px;
+}
+
+/* ----- preview panel (right) — see main flex layout above for width */
+.preview-header {
+  padding: 10px 16px; border-bottom: 1px solid #313244;
+  display: flex; align-items: center; gap: 10px;
+}
+.preview-header .header-left { display: flex; align-items: center; gap: 8px; }
+.preview-panel .preview-header h3 { font-size: 12px; color: #a6adc8; font-weight: 600; white-space: nowrap; }
+.preview-header .btn-copy-top {
+  padding: 4px 12px; background: #313244; color: #cdd6f4;
+  border: 1px solid #45475a; border-radius: 5px; font-size: 11px;
+  font-weight: 600; cursor: pointer; transition: all .15s; white-space: nowrap;
+  line-height: 1.4;
+}
+.preview-header .btn-copy-top:hover { background: #45475a; border-color: #585b70; }
+.preview-header .header-right { margin-left: auto; }
+.preview-header .header-count { margin-left: auto; color: #585b70; font-size: 11px; }
+.preview-content {
+  flex: 1; overflow: auto; padding: 16px;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 12px; line-height: 1.7; white-space: pre;
+}
+.preview-content .key { color: #89b4fa; }
+.preview-content .str { color: #a6e3a1; }
+.preview-content .num { color: #fab387; }
+.preview-content .bol { color: #cba6f7; }
+
+
+/* status bar */
+.status-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 8px 24px; display: flex; align-items: center; gap: 12px;
+  font-size: 12px; z-index: 10;
+}
+.status-ok { color: var(--success); }
+.status-err { color: var(--danger); }
+
+/* toast */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: #1e1e2e; color: #a6e3a1; padding: 10px 24px;
+  border-radius: 8px; font-size: 13px; z-index: 100;
+  opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* responsive */
+@media (max-width: 900px) {
+  main { flex-direction: column; height: auto; padding: 0 16px; }
+  .form-panel { width: 100%; }
+  .preview-panel { width: 100%; max-height: 360px; min-width: 0; }
+  .status-bar { position: static; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎨 Typora Theme JSONC Generator</h1>
+</header>
+
+<main>
+<!-- ====== LEFT: FORM ====== -->
+<div class="form-panel" id="formPanel">
+
+  <!-- Basic Info -->
+  <section id="sec-basic">
+    <h3><span class="icon">📦</span> 基本信息</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label><span class="req">*</span> 包名</label>
+        <input id="f-name" placeholder="typora-theme-xxx">
+      </div>
+      <div class="form-group" id="g-version">
+        <label>版本</label>
+        <input id="f-version" placeholder="v1.0.0" maxlength="50" oninput="this.value=this.value.replace(/[^a-zA-Z0-9._-]/g,'')">
+        <span class="hint">字母、数字、. - _ 最多 50 字符</span>
+        <span class="err-msg">格式错误（仅允许字母、数字、. - _）</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" id="g-desc">
+        <label><span class="req">*</span> 描述</label>
+        <div class="i18n-entry-list" id="list-desc-i18n"></div>
+        <div class="i18n-picker">
+          <select id="sel-desc-lang"></select>
+          <input id="inp-desc-i18n" placeholder="输入描述内容，回车添加" oninput="document.getElementById('btn-desc-add').disabled=!this.value.trim()">
+          <button class="btn btn-sm" id="btn-desc-add" onclick="addDescI18n()" disabled>＋ 添加</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label><span class="req">*</span> 作者</label>
+        <input id="f-author" placeholder="your-name">
+      </div>
+      <div class="form-group">
+        <label><span class="req">*</span> 许可</label>
+        <select id="f-license">
+          <option value="">请选择</option>
+          <option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option>
+          <option>GPL-2.0</option><option>BSD-3-Clause</option><option>BSD-2-Clause</option>
+          <option>CC0-1.0</option><option>Unlicense</option>
+          <option value="__custom__">其他...</option>
+        </select>
+        <input id="f-license-custom" placeholder="自定义许可标识" style="display:none;margin-top:4px;">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>许可地址</label>
+        <input id="f-license-url" placeholder="https://raw.githubusercontent.com/.../LICENSE">
+      </div>
+      <div class="form-group">
+        <label>主页</label>
+        <input id="f-home-page" placeholder="https://theme.typora.io/theme/...">
+      </div>
+    </div>
+  </section>
+
+  <!-- Source -->
+  <section id="sec-source">
+    <h3><span class="icon">📥</span> 下载源</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label><span class="req">*</span> <span id="lbl-source-url">Git 仓库地址 / 下载地址</span></label>
+        <input id="f-source-url" placeholder="https://github.com/user/repo.git">
+      </div>
+    </div>
+    <div class="form-row" id="row-sha256">
+      <div class="form-group">
+        <label>SHA-256</label>
+        <input id="f-sha256" placeholder="64 位十六进制校验和" maxlength="64">
+        <span class="hint">下载包的 SHA-256 校验值（64 位 hex）</span>
+        <span class="err-msg">格式不正确（需 64 位十六进制字符）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theme Variants -->
+  <section id="sec-themes">
+    <h3><span class="icon">🎨</span> 主题</h3>
+    <div id="block-fonts">
+      <h3 style="font-size:13px;color:var(--muted);margin-bottom:8px;"><span class="icon">🔤</span> 字体 <span style="font-weight:400"></span></h3>
+      <div id="tag-fonts" class="tag-list"></div>
+      <input class="tag-input" id="font-input" placeholder="输入字体路径，回车添加" style="margin-top:6px;">
+    </div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" id="sep-fonts">
+    <div id="themeCards"></div>
+    <button class="btn btn-add" onclick="addTheme()">＋ 添加主题</button>
+    <span class="err-msg" id="err-themes" style="margin-top:8px;"></span>
+  </section>
+
+  <!-- Upgrade -->
+  <section id="sec-upgrade">
+    <h3><span class="icon">⬆️</span> 升级配置</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label><span class="req">*</span> 策略</label>
+        <select id="f-policy">
+          <option value="github-release">github-release</option>
+          <option value="git">git</option>
+          <option value="http">http</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" id="row-check">
+      <div class="form-group">
+        <label>检查地址</label>
+        <input id="f-check" placeholder="https://api.github.com/repos/.../releases/latest">
+      </div>
+    </div>
+    <div class="form-row" id="row-branch" style="display:none;">
+      <div class="form-group">
+        <label>分支</label>
+        <input id="f-branch" placeholder="main">
+        <span class="hint">可选，不填自动检测</span>
+      </div>
+    </div>
+    <div class="form-row" id="row-download" style="display:none;">
+      <div class="form-group">
+        <label>下载模板</label>
+        <input id="f-download" placeholder="https://example.com/{version}.tar.gz">
+        <span class="hint">{version} 会被替换为实际版本号</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== RIGHT: PREVIEW ====== -->
+<div class="preview-panel">
+  <div class="preview-header">
+    <h3>📄 JSON 预览</h3>
+    <button class="btn-copy-top" onclick="copyToClipboard()">📋</button>
+    <button class="btn-copy-top" onclick="resetForm()" title="清空表单">🗑</button>
+    <span class="header-count" id="char-count">0 chars</span>
+  </div>
+  <div class="preview-content" id="previewContent">{}</div>
+</div>
+</main>
+
+<div class="status-bar">
+  <span>校验状态：</span>
+  <span id="statusIcon" class="status-err">⚠</span>
+  <span id="statusText" class="status-err">请填写必填字段</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== State =====
+let themeIdx = 0;
+const themes = [];  // { id, _state }
+const fonts = [];
+const descI18n = []; // [{lang, value}]
+const SPDX = ['MIT','Apache-2.0','GPL-3.0','GPL-2.0','BSD-3-Clause','BSD-2-Clause','CC0-1.0','Unlicense'];
+const LANGS = [
+  { code: 'default', label: '默认' },
+  { code: 'zh_CN', label: '中文简体' },
+  { code: 'zh_TW', label: '中文繁體' },
+];
+
+// ===== i18n helpers =====
+function populateLangSelect(sel) {
+  sel.innerHTML = LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join('');
+}
+
+function i18nToObj(entries) {
+  // [{lang:'default', value:'Hi'}, {lang:'zh_CN', value:'你好'}]
+  // → plain string if only default, else {default, zh_CN, zh_TW}
+  if (!entries || entries.length === 0) return '';
+  if (entries.length === 1 && entries[0].lang === 'default') return entries[0].value;
+  const obj = {};
+  entries.forEach(e => { obj[e.lang] = e.value; });
+  return obj;
+}
+
+// ===== Theme variant management =====
+function nextId() { return ++themeIdx; }
+
+function addTheme(seed) {
+  const st = {
+    _uid: nextId(),
+    id: seed?.id || '',
+    name_i18n: seed?.name_i18n || [],
+    css: seed?.css || '',
+    mode: seed?.mode || 'light',
+    requires_font: seed?.requires_font || [],
+    super_fonts: seed?.super_fonts || 'extend',
+  };
+  themes.push(st);
+  renderThemes();
+  updatePreview();
+}
+
+function removeTheme(idx) {
+  themes.splice(idx, 1);
+  renderThemes();
+  updatePreview();
+}
+
+function renderThemes() {
+  const container = document.getElementById('themeCards');
+  container.innerHTML = themes.map((t, i) => `
+    <div class="theme-card" data-uid="${t._uid}">
+      <div class="card-header">
+        <strong>主题 #${i + 1}</strong>
+        <button class="btn-del" onclick="removeTheme(${i})" title="删除" ${themes.length <= 1 ? 'style="display:none"' : ''}>×</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><span class="req">*</span> ID</label>
+          <input value="${esc(t.id)}" onchange="updateTheme(${i},'id',this.value)" placeholder="my-theme">
+        </div>
+        <div class="form-group">
+          <label>CSS 文件</label>
+          <input value="${esc(t.css)}" onchange="updateTheme(${i},'css',this.value)" placeholder="my-theme.css">
+          <span class="hint">留空默认为 id.css</span>
+        </div>
+        <div class="form-group">
+          <label>模式</label>
+          <select onchange="updateTheme(${i},'mode',this.value)">
+            <option value="light" ${t.mode==='light'?'selected':''}>浅色</option>
+            <option value="dark" ${t.mode==='dark'?'selected':''}>深色</option>
+            <option value="auto" ${t.mode==='auto'?'selected':''}>跟随系统</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" id="g-name-${t._uid}">
+          <label><span class="req">*</span> 名称</label>
+          <div class="i18n-entry-list" id="list-name-i18n-${t._uid}">
+            ${renderNameI18nTags(i, t)}
+          </div>
+          <div class="i18n-picker">
+            <select id="sel-name-lang-${t._uid}"></select>
+            <input id="inp-name-i18n-${t._uid}" placeholder="输入名称，回车添加" oninput="document.getElementById('btn-name-add-${t._uid}').disabled=!this.value.trim()">
+            <button class="btn btn-sm" id="btn-name-add-${t._uid}" onclick="addThemeNameI18n(${i})" disabled>＋ 添加</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>依赖字体</label>
+          <div class="tag-list" id="tag-fonts-${t._uid}">
+            ${(t.requires_font||[]).map((f,j) => `<span class="tag">${esc(f)}<span class="tag-close" onclick="removeThemeFont(${i},${j})">×</span></span>`).join('')}
+          </div>
+          <input class="tag-input" placeholder="字体路径，回车添加"
+            onkeydown="if(event.key==='Enter'){addThemeFont(${i},this);this.value='';event.preventDefault();}">
+        </div>
+        ${t.requires_font && t.requires_font.length > 0 ? `
+        <div class="form-group">
+          <label>字体继承</label>
+          <select onchange="updateTheme(${i},'super_fonts',this.value)">
+            <option value="extend" ${t.super_fonts==='extend'?'selected':''}>extend (继承+追加)</option>
+            <option value="override" ${t.super_fonts==='override'?'selected':''}>override (覆盖)</option>
+          </select>
+        </div>` : ''}
+      </div>
+    </div>
+  `).join('');
+  // re-bind: font tag inputs + populate language selects + bind name i18n
+  themes.forEach((t, i) => {
+    const fontInp = document.querySelector(`#tag-fonts-${t._uid}`)?.nextElementSibling;
+    if (fontInp) fontInp.onkeydown = function(e) {
+      if (e.key === 'Enter') { addThemeFont(i, this); this.value = ''; e.preventDefault(); }
+    };
+    // Populate language select
+    const sel = document.getElementById('sel-name-lang-' + t._uid);
+    if (sel) populateLangSelect(sel);
+    // Bind enter on name i18n input
+    const nameInp = document.getElementById('inp-name-i18n-' + t._uid);
+    if (nameInp) nameInp.onkeydown = function(e) {
+      if (e.key === 'Enter') { addThemeNameI18n(i); e.preventDefault(); }
+    };
+  });
+}
+
+function updateTheme(idx, prop, val) {
+  themes[idx][prop] = val;
+  if (prop === 'id' && !themes[idx].css) {
+    // auto css from id
+    const card = document.querySelectorAll('.theme-card')[idx];
+    if (card) {
+      const cssInput = card.querySelectorAll('input')[1];
+      cssInput.placeholder = val ? val + '.css' : 'my-theme.css';
+    }
+  }
+  if (prop === 'requires_font') renderThemes();
+  updatePreview();
+}
+
+function addThemeFont(idx, inp) {
+  const val = inp?.value?.trim();
+  if (!val) return;
+  themes[idx].requires_font = [...(themes[idx].requires_font || []), val];
+  renderThemes();
+  updatePreview();
+}
+
+function removeThemeFont(ti, fi) {
+  themes[ti].requires_font.splice(fi, 1);
+  renderThemes();
+  updatePreview();
+}
+
+function renderNameI18nTags(idx, t) {
+  return (t.name_i18n || []).map((e, li) =>
+    `<span class="i18n-tag"><span class="i18n-lang">${esc(e.lang)}</span> ${esc(e.value)}<span class="i18n-close" onclick="removeThemeNameI18n(${idx},${li})">×</span></span>`
+  ).join('');
+}
+
+function addThemeNameI18n(idx) {
+  const t = themes[idx];
+  const sel = document.getElementById('sel-name-lang-' + t._uid);
+  const inp = document.getElementById('inp-name-i18n-' + t._uid);
+  const lang = sel.value;
+  const val = inp.value.trim();
+  if (!val) return;
+  themes[idx].name_i18n = [...(themes[idx].name_i18n || []).filter(e => e.lang !== lang), { lang, value: val }];
+  inp.value = '';
+  document.getElementById('btn-name-add-' + t._uid).disabled = true;
+  renderThemes();
+  updatePreview();
+}
+
+function removeThemeNameI18n(idx, li) {
+  themes[idx].name_i18n.splice(li, 1);
+  renderThemes();
+  updatePreview();
+}
+
+// ===== Description i18n =====
+function renderDescI18n() {
+  document.getElementById('list-desc-i18n').innerHTML = descI18n.map((e, i) =>
+    `<span class="i18n-tag"><span class="i18n-lang">${esc(e.lang)}</span> ${esc(e.value)}<span class="i18n-close" onclick="removeDescI18n(${i})">×</span></span>`
+  ).join('');
+}
+
+function addDescI18n() {
+  const sel = document.getElementById('sel-desc-lang');
+  const inp = document.getElementById('inp-desc-i18n');
+  const lang = sel.value;
+  const val = inp.value.trim();
+  if (!val) return;
+  descI18n.splice(0, descI18n.length, ...descI18n.filter(e => e.lang !== lang), { lang, value: val });
+  inp.value = '';
+  document.getElementById('btn-desc-add').disabled = true;
+  renderDescI18n();
+  updatePreview();
+}
+
+function removeDescI18n(i) {
+  descI18n.splice(i, 1);
+  renderDescI18n();
+  updatePreview();
+}
+
+// ===== Fonts (package level) =====
+function initFontTagInput() {
+  const inp = document.getElementById('font-input');
+  inp.onkeydown = function(e) {
+    if (e.key === 'Enter' && inp.value.trim()) {
+      fonts.push(inp.value.trim());
+      inp.value = '';
+      renderFonts();
+      updatePreview();
+      e.preventDefault();
+    }
+  };
+}
+function removeFont(idx) {
+  fonts.splice(idx, 1);
+  renderFonts();
+  updatePreview();
+}
+function renderFonts() {
+  document.getElementById('tag-fonts').innerHTML = fonts.map((f, i) =>
+    `<span class="tag">${esc(f)}<span class="tag-close" onclick="removeFont(${i})">×</span></span>`
+  ).join('');
+}
+
+// ===== Build JSON =====
+function buildJSON() {
+  const policy = document.getElementById('f-policy').value;
+  const isGit = policy === 'git';
+
+  // description — from i18n entries
+  const description = i18nToObj(descI18n);
+
+  const obj = {
+    name: document.getElementById('f-name').value.trim(),
+    description: description || undefined,
+    author: document.getElementById('f-author').value.trim(),
+    license: getLicense(),
+    "license-url": document.getElementById('f-license-url').value.trim() || undefined,
+    "home-page": document.getElementById('f-home-page').value.trim() || undefined,
+  };
+
+  // version - only for non-git
+  if (!isGit) {
+    const v = document.getElementById('f-version').value.trim();
+    if (v) obj.version = v;
+  }
+
+  // source
+  const sourceUrl = document.getElementById('f-source-url').value.trim();
+  if (sourceUrl) {
+    obj.source = { url: sourceUrl };
+    if (!isGit) {
+      const sha = document.getElementById('f-sha256').value.trim();
+      if (sha) obj.source.sha256 = sha;
+    }
+  }
+
+  // themes
+  obj.themes = themes.map(t => {
+    const item = { id: t.id };
+    // name (i18n or string)
+    const nameObj = i18nToObj(t.name_i18n);
+    item.name = nameObj || t.id;
+    // css - only if different from id.css
+    const defaultCss = t.id + '.css';
+    item.css = (t.css && t.css !== defaultCss) ? t.css : undefined;
+    // mode - only if not light
+    if (t.mode !== 'light') item.mode = t.mode;
+    // requires_font
+    if (t.requires_font && t.requires_font.length > 0) {
+      item.requires_font = t.requires_font;
+      if (t.super_fonts !== 'extend') item.super_fonts = t.super_fonts;
+    }
+    return item;
+  });
+
+  // fonts - only for non-git
+  if (!isGit && fonts.length > 0) {
+    obj.fonts = fonts;
+  }
+
+  // upgrade
+  const upgrade = { policy };
+  if (!isGit) {
+    const chk = document.getElementById('f-check').value.trim();
+    if (chk) upgrade.check = chk;
+  }
+  if (isGit) {
+    const br = document.getElementById('f-branch').value.trim();
+    if (br) upgrade.branch = br;
+  }
+  if (policy === 'http') {
+    const dl = document.getElementById('f-download').value.trim();
+    if (dl) upgrade.download = dl;
+  }
+  obj.upgrade = upgrade;
+
+  return obj;
+}
+
+function getLicense() {
+  const sel = document.getElementById('f-license');
+  const custom = document.getElementById('f-license-custom');
+  if (sel.value === '__custom__') return custom.value.trim();
+  return sel.value;
+}
+
+// ===== Preview =====
+function updatePreview() {
+  const obj = buildJSON();
+  const raw = JSON.stringify(obj, null, 2);
+  document.getElementById('previewContent').innerHTML = highlightJSON(raw);
+  document.getElementById('char-count').textContent = raw.length + ' chars';
+  validateState();
+}
+
+function highlightJSON(json) {
+  let html = json
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // strings
+  html = html.replace(/"((?:[^"\\]|\\.)*)"/g, (m, s) => '<span class="str">"' + s + '"</span>');
+  // property keys
+  html = html.replace(/(<span class="str">"([^"]+)<\/span>)\s*:/g,
+    '<span class="key">"$2"</span>:');
+  // numbers
+  html = html.replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>');
+  // booleans
+  html = html.replace(/\b(true|false)\b/g, '<span class="bol">$1</span>');
+  // null
+  html = html.replace(/\bnull\b/g, '<span class="bol">null</span>');
+  return html;
+}
+
+// ===== Reset =====
+function resetForm() {
+  // Clear text inputs
+  ['f-name','f-version','inp-desc-i18n','f-author','f-license-url','f-home-page',
+   'f-source-url','f-sha256','f-check','f-branch','f-download'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  // Reset selects
+  document.getElementById('f-license').value = '';
+  document.getElementById('f-policy').value = 'github-release';
+  document.getElementById('f-license-custom').style.display = 'none';
+  document.getElementById('f-license-custom').value = '';
+  document.getElementById('btn-desc-add').disabled = true;
+  // Clear state
+  descI18n.length = 0;
+  themes.length = 0;
+  fonts.length = 0;
+  themeIdx = 0;
+  renderDescI18n();
+  renderFonts();
+  // Start fresh with 1 default theme
+  addTheme({ id: '', name_i18n: [], css: '', mode: 'light' });
+  onPolicyChange();
+  updatePreview();
+}
+
+// ===== Validation =====
+function validateState() {
+  const errors = [];
+  const policy = document.getElementById('f-policy').value;
+  const isGit = policy === 'git';
+
+  // required fields
+  checkRequired('f-name', '包名', errors);
+  checkRequired('f-author', '作者', errors);
+  checkLicense(errors);
+  checkRequired('f-source-url', '下载源地址', errors);
+
+  // version format
+  const ver = document.getElementById('f-version').value.trim();
+  if (ver && !/^[a-zA-Z0-9._-]+$/.test(ver)) {
+    document.getElementById('f-version').classList.add('error');
+    errors.push('版本格式错误（仅允许字母、数字、. - _）');
+  } else {
+    document.getElementById('f-version').classList.remove('error');
+  }
+
+  // i18n: description must have at least default language
+  const hasDescDefault = descI18n.some(e => e.lang === 'default' && e.value.trim());
+  const gDesc = document.getElementById('g-desc');
+  if (!hasDescDefault) {
+    errors.push('描述至少需要填写默认');
+    if (gDesc) gDesc.classList.add('i18n-error');
+  } else {
+    if (gDesc) gDesc.classList.remove('i18n-error');
+  }
+
+  // sha256 format
+  if (!isGit) {
+    const sha = document.getElementById('f-sha256').value.trim();
+    if (sha && !/^[a-fA-F0-9]{64}$/.test(sha)) {
+      document.getElementById('f-sha256').classList.add('error');
+      errors.push('SHA-256 格式错误（需 64 位 hex）');
+    } else {
+      document.getElementById('f-sha256').classList.remove('error');
+    }
+  }
+
+  // themes
+  const validThemes = themes.filter(t => t.id.trim());
+  if (validThemes.length === 0) {
+    errors.push('至少需要一个主题');
+    document.getElementById('err-themes').style.display = 'block';
+  } else {
+    document.getElementById('err-themes').style.display = 'none';
+  }
+  // Each theme name must have default
+  themes.forEach(t => {
+    const gName = document.getElementById('g-name-' + t._uid);
+    const hasDef = t.name_i18n && t.name_i18n.some(e => e.lang === 'default' && e.value.trim());
+    if (!hasDef) {
+      errors.push('主题名称至少需要填写默认');
+      if (gName) gName.classList.add('i18n-error');
+    } else {
+      if (gName) gName.classList.remove('i18n-error');
+    }
+  });
+  // duplicate ids
+  const ids = validThemes.map(t => t.id.trim());
+  if (new Set(ids).size !== ids.length) {
+    errors.push('主题 ID 重复');
+  }
+
+  // update UI
+  const icon = document.getElementById('statusIcon');
+  const text = document.getElementById('statusText');
+  if (errors.length === 0) {
+    icon.textContent = '✓'; icon.className = 'status-ok';
+    text.textContent = '合法 — 可以复制使用'; text.className = 'status-ok';
+  } else {
+    icon.textContent = '⚠'; icon.className = 'status-err';
+    text.textContent = errors.join('；'); text.className = 'status-err';
+  }
+}
+
+function checkRequired(fieldId, label, errors) {
+  const el = document.getElementById(fieldId);
+  if (!el) return;
+  if (!el.value.trim()) {
+    el.classList.add('error');
+    errors.push(label + ' 必填');
+  } else {
+    el.classList.remove('error');
+  }
+}
+
+function checkLicense(errors) {
+  const sel = document.getElementById('f-license');
+  const custom = document.getElementById('f-license-custom');
+  if (sel.value === '__custom__') {
+    if (!custom.value.trim()) { errors.push('许可 必填'); custom.classList.add('error'); }
+    else custom.classList.remove('error');
+  } else if (!sel.value) {
+    errors.push('许可 必填'); sel.classList.add('error');
+  } else {
+    sel.classList.remove('error');
+  }
+}
+
+// ===== Clipboard =====
+function copyToClipboard() {
+  const obj = buildJSON();
+  const raw = JSON.stringify(obj, null, 2);
+  navigator.clipboard.writeText(raw).then(() => {
+    showToast('✅ 已复制到剪贴板');
+  }).catch(() => {
+    showToast('❌ 复制失败，请手动复制');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ===== Policy change =====
+function onPolicyChange() {
+  const policy = document.getElementById('f-policy').value;
+  const isGit = policy === 'git';
+  const isHttp = policy === 'http';
+
+  // version
+  document.getElementById('g-version').style.display = isGit ? 'none' : '';
+  // sha256
+  document.getElementById('row-sha256').style.display = isGit ? 'none' : '';
+  // check
+  document.getElementById('row-check').style.display = isGit ? 'none' : '';
+  // branch
+  document.getElementById('row-branch').style.display = isGit ? '' : 'none';
+  // download
+  document.getElementById('row-download').style.display = isHttp ? '' : 'none';
+  // fonts block (inside themes section)
+  document.getElementById('sep-fonts').style.display = isGit ? 'none' : '';
+  document.getElementById('block-fonts').style.display = isGit ? 'none' : '';
+  // source label
+  document.getElementById('lbl-source-url').textContent = isGit
+    ? 'Git 仓库地址' : '下载地址';
+
+  updatePreview();
+}
+
+// ===== License custom toggle =====
+function onLicenseChange() {
+  const sel = document.getElementById('f-license');
+  const custom = document.getElementById('f-license-custom');
+  if (sel.value === '__custom__') {
+    custom.style.display = ''; custom.focus();
+  } else {
+    custom.style.display = 'none'; custom.value = '';
+  }
+  updatePreview();
+}
+
+// ===== Utils =====
+function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ===== Init =====
+document.getElementById('f-policy').addEventListener('change', onPolicyChange);
+document.getElementById('f-license').addEventListener('change', onLicenseChange);
+// re-validate on any input
+document.getElementById('formPanel').addEventListener('input', updatePreview);
+document.getElementById('formPanel').addEventListener('change', updatePreview);
+
+// Description i18n
+populateLangSelect(document.getElementById('sel-desc-lang'));
+document.getElementById('inp-desc-i18n').onkeydown = function(e) {
+  if (e.key === 'Enter') { addDescI18n(); e.preventDefault(); }
+};
+
+initFontTagInput();
+// Start with 1 default theme
+addTheme({ id: '', name_i18n: [], css: '', mode: 'light' });
+onPolicyChange();
+updatePreview();
+</script>
+</body>
+</html>
