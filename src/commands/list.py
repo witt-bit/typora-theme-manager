@@ -57,7 +57,7 @@ class ListCommand(Command):
         for i, (pkg, asset) in enumerate(pairs, 1):
             installed = self.is_theme_installed(asset.id)
             installed_str = t("cmd.list.yes") if installed else t("cmd.list.no")
-            theme_type = t("cmd.list.type_package") if pkg.is_package() else t("cmd.list.type_theme")
+            theme_type = t("cmd.list.type_theme")
 
             upgrade_str = ""
             if installed:

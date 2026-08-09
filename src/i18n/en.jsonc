@@ -80,6 +80,7 @@
     // ---- Info command ----
     "cmd.info.help": "Show detailed information about a theme",
     "cmd.info.arg_name": "Package name or theme ID",
+    "cmd.info.col.requires_font": "Fonts",
     "cmd.info.col.license_url": "License URL",
     "cmd.info.col.url": "URL",
     "cmd.info.col.sha256": "SHA-256",
@@ -87,6 +88,9 @@
     "cmd.info.col.check": "Check URL",
     "cmd.info.col.branch": "Branch",
     "cmd.info.col.download": "Download",
+    "cmd.info.mode.light": "light",
+    "cmd.info.mode.dark": "dark",
+    "cmd.info.mode.auto": "auto",
     "cmd.info.section.source": "Source",
     "cmd.info.section.themes": "Themes",
     "cmd.info.section.fonts": "Fonts",

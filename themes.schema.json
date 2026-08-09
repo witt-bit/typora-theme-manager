@@ -59,10 +59,27 @@
                     },
                     "css": {
                         "type": "string"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "enum": ["light", "dark", "auto"],
+                        "default": "light",
+                        "description": "Theme mode: light, dark, or auto (follows system)"
+                    },
+                    "requires_font": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "description": "Font file paths unique to this variant — resolved against package fonts via super_fonts"
+                    },
+                    "super_fonts": {
+                        "type": "string",
+                        "enum": ["extend", "override"],
+                        "default": "extend",
+                        "description": "How to combine variant fonts with package fonts: extend (inherit + append) or override (replace)"
                     }
                 },
                 "additionalProperties": false,
-                "required": ["id", "name", "css"]
+                "required": ["id", "name"]
             }
         },
         "fonts": {
@@ -100,7 +117,6 @@
         "home-page",
         "source",
         "themes",
-        "fonts",
         "upgrade"
     ]
 }

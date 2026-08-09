@@ -6,26 +6,67 @@
         "zh_TW": "一套簡潔優雅的 Typora 主題"
     },
     "author": "sumruler",
-    "version": "v2.6.5",
+    "version": "v2.7.2",
     "license": "MIT",
     "license-url": "https://raw.githubusercontent.com/sumruler/typora-theme-phycat/refs/heads/main/LICENSE",
     "home-page": "https://sumruler.github.io/typora-theme-phycat",
     "source": {
         "url": "https://github.com/sumruler/typora-theme-phycat/archive/refs/tags/${version}.tar.gz",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        "sha256": "57901659c952d62389f113ff23429455402ba612e83b05f2f6f0f684cc167213"
     },
     "themes": [
         {
-            "id": "phycats",
-            "name": {
-                "default": "Phycat",
-                "zh_CN": "Phycat",
-                "zh_TW": "Phycat"
-            },
-            "css": "phycats.css"
+            "id": "phycat-cherry",
+            "name": {"default": "Cherry", "zh_CN": "樱桃红", "zh_TW": "櫻桃紅"}
+        },
+        {
+            "id": "phycat-caramel",
+            "name": {"default": "Caramel", "zh_CN": "焦糖橙", "zh_TW": "焦糖橙"}
+        },
+        {
+            "id": "phycat-forest",
+            "name": {"default": "Forest", "zh_CN": "森绿", "zh_TW": "森綠"}
+        },
+        {
+            "id": "phycat-mint",
+            "name": {"default": "Mint", "zh_CN": "薄荷青", "zh_TW": "薄荷青"}
+        },
+        {
+            "id": "phycat-sky",
+            "name": {"default": "Sky", "zh_CN": "天蓝", "zh_TW": "天藍"}
+        },
+        {
+            "id": "phycat-prussian",
+            "name": {"default": "Prussian", "zh_CN": "普鲁士蓝", "zh_TW": "普魯士藍"}
+        },
+        {
+            "id": "phycat-sakura",
+            "name": {"default": "Sakura", "zh_CN": "樱花粉", "zh_TW": "櫻花粉"}
+        },
+        {
+            "id": "phycat-mauve",
+            "name": {"default": "Mauve", "zh_CN": "淡紫", "zh_TW": "淡紫"}
+        },
+        {
+            "id": "phycat-vampire",
+            "name": {"default": "Vampire", "zh_CN": "吸血鬼", "zh_TW": "吸血鬼"},
+            "mode": "dark"
+        },
+        {
+            "id": "phycat-radiation",
+            "name": {"default": "Radiation", "zh_CN": "辐射", "zh_TW": "輻射"},
+            "mode": "dark"
+        },
+        {
+            "id": "phycat-abyss",
+            "name": {"default": "Abyss", "zh_CN": "深渊", "zh_TW": "深淵"},
+            "mode": "dark"
         }
     ],
-    "fonts": [],
+    "fonts": [
+        "phycat/Cascadia-Code-Regular.ttf",
+        "phycat/LXGWWenKai-Regular.ttf"
+    ],
     "upgrade": {
         "check": "https://api.github.com/repos/sumruler/typora-theme-phycat/releases/latest",
         "policy": "github-release"

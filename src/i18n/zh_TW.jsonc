@@ -80,6 +80,7 @@
     // ---- Info command ----
     "cmd.info.help": "顯示主題的詳細資訊",
     "cmd.info.arg_name": "套件名稱或主題 ID",
+    "cmd.info.col.requires_font": "字型",
     "cmd.info.col.license_url": "授權位址",
     "cmd.info.col.url": "位址",
     "cmd.info.col.sha256": "SHA-256",
@@ -87,6 +88,9 @@
     "cmd.info.col.check": "檢查位址",
     "cmd.info.col.branch": "分支",
     "cmd.info.col.download": "下載",
+    "cmd.info.mode.light": "淺色",
+    "cmd.info.mode.dark": "深色",
+    "cmd.info.mode.auto": "自動",
     "cmd.info.section.source": "下載源",
     "cmd.info.section.themes": "主題列表",
     "cmd.info.section.fonts": "字型",

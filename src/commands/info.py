@@ -75,8 +75,16 @@ class InfoCommand(Command):
             for asset in pkg.themes:
                 installed = self.is_theme_installed(asset.id)
                 status = " [{}]".format(t("cmd.list.yes")) if installed else ""
-                print("    - {} ({})  css: {}{}".format(
-                    asset.id, asset.name, asset.css, status))
+                mode_str = t("cmd.info.mode." + asset.mode) if asset.mode else ""
+                print("    - {} ({})  css: {}  [{}]{}".format(
+                    asset.id, asset.name, asset.css, mode_str, status))
+                # Only show per-variant fonts when they differ from package defaults
+                if asset.requires_font:
+                    resolved = asset.get_fonts(pkg.fonts)
+                    fonts_str = ", ".join(resolved)
+                    label = t("cmd.info.col.requires_font")
+                    print("      {} ({}): {}".format(
+                        label, asset.super_fonts, fonts_str))
 
         # Fonts
         if pkg.fonts:

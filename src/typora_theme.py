@@ -15,10 +15,29 @@ class ThemeAsset:
         css:  CSS file name
     """
 
-    def __init__(self, theme_id: str, name, css: str):
+    def __init__(self, theme_id: str, name, css: str = "", mode: str = "light",
+                 requires_font=None, super_fonts: str = "extend"):
         self.id = theme_id
         self._name_raw = name
-        self.css = css
+        self.css = css or (theme_id + ".css")
+        self.mode = mode  # "light" or "dark"
+        self.requires_font = requires_font or []
+        self.super_fonts = super_fonts  # "extend" or "override"
+
+    def get_fonts(self, package_fonts: list[str]) -> list[str]:
+        """Resolve fonts for this variant.
+
+        - "override": use only this variant's requires_font
+        - "extend" (default): inherit package fonts + append variant's own
+        """
+        if self.super_fonts == "override":
+            return list(self.requires_font)
+        # extend: merge without duplicates
+        result = list(package_fonts)
+        for f in self.requires_font:
+            if f not in result:
+                result.append(f)
+        return result
 
     @property
     def name(self) -> str:
@@ -102,6 +121,9 @@ class TyporaTheme:
                 theme_id=theme_id,
                 name=item.get("name", theme_id),
                 css=item.get("css", ""),
+                mode=item.get("mode", "light"),
+                requires_font=item.get("requires_font", []),
+                super_fonts=item.get("super_fonts", "extend"),
             )
             theme.themes.append(asset)
 

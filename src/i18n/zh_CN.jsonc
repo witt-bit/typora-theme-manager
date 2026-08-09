@@ -80,6 +80,7 @@
     // ---- Info command ----
     "cmd.info.help": "显示主题的详细信息",
     "cmd.info.arg_name": "包名或主题 ID",
+    "cmd.info.col.requires_font": "字体",
     "cmd.info.col.license_url": "许可地址",
     "cmd.info.col.url": "地址",
     "cmd.info.col.sha256": "SHA-256",
@@ -87,6 +88,9 @@
     "cmd.info.col.check": "检查地址",
     "cmd.info.col.branch": "分支",
     "cmd.info.col.download": "下载",
+    "cmd.info.mode.light": "浅色",
+    "cmd.info.mode.dark": "深色",
+    "cmd.info.mode.auto": "自动",
     "cmd.info.section.source": "下载源",
     "cmd.info.section.themes": "主题列表",
     "cmd.info.section.fonts": "字体",
